@@ -1,0 +1,4545 @@
+[
+  {
+    "owner": "akash14jpkk4n5daspcjdzsrylgw38lj9xug2nznqnu2",
+    "name": null,
+    "hostUri": "https://daniel1q84.iptime.org",
+    "createdHeight": 802794,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T18:29:39.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14272817460317455,
+    "uptime30d": 0.03322993827160492,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "us-west-demo-daniel",
+        "auditedBy": []
+      }
+    ],
+    "host": null,
+    "organization": null,
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash153vxg53pe3jr3feq8k0ddeldddjejkng8d5jp3",
+    "name": null,
+    "hostUri": "https://provider.v1.praetorapp.com:8443",
+    "createdHeight": 4463007,
+    "email": "deval@praetorapp.com",
+    "website": null,
+    "lastCheckDate": "2026-07-25T19:55:27.000Z",
+    "deploymentCount": 0,
+    "leaseCount": 0,
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14272817460317455,
+    "uptime30d": 0.03319598765432097,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": "2023-08-30T01:44:03.000Z",
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "email",
+        "value": "deval@praetorapp.com",
+        "auditedBy": []
+      },
+      {
+        "key": "host",
+        "value": "Praetor App V1",
+        "auditedBy": []
+      },
+      {
+        "key": "organization",
+        "value": "Testcoders",
+        "auditedBy": []
+      },
+      {
+        "key": "location-region",
+        "value": "na-ca-central",
+        "auditedBy": []
+      },
+      {
+        "key": "country",
+        "value": "CA",
+        "auditedBy": []
+      },
+      {
+        "key": "timezone",
+        "value": "utc-5",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "default",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "beta2",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr3",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "region",
+        "value": "ca-central",
+        "auditedBy": []
+      },
+      {
+        "key": "chia-plotting",
+        "value": "false",
+        "auditedBy": []
+      },
+      {
+        "key": "cpu",
+        "value": "Intel",
+        "auditedBy": []
+      }
+    ],
+    "host": "Praetor App V1",
+    "organization": "Testcoders",
+    "statusPage": null,
+    "locationRegion": "na-ca-central",
+    "country": "CA",
+    "city": null,
+    "timezone": "utc-5",
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr3",
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash15axxrf84ajvqrg265fm27wsxyu7cvv25yqa5dk",
+    "name": "provider.pro6000.hou.aesservices.net",
+    "hostUri": "https://provider.pro6000.hou.aesservices.net:8443",
+    "createdHeight": 24041961,
+    "email": "info@aesservices.net",
+    "website": "https://aesservices.net",
+    "lastCheckDate": "2026-07-26T05:51:58.000Z",
+    "deploymentCount": 0,
+    "leaseCount": 2,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.16.0-rc1",
+    "ipRegion": "Texas",
+    "ipRegionCode": "TX",
+    "ipCountry": "United States",
+    "ipCountryCode": "US",
+    "ipLat": "30.06598",
+    "ipLon": "-95.459024",
+    "stats": {
+      "cpu": {
+        "active": 3000,
+        "available": 367590,
+        "pending": 0,
+        "total": 370590
+      },
+      "gpu": {
+        "active": 0,
+        "available": 24,
+        "pending": 0,
+        "total": 24
+      },
+      "memory": {
+        "active": 7516192768,
+        "available": 1580989140992,
+        "pending": 0,
+        "total": 1588505333760
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 11811160064,
+          "available": 5082214128190,
+          "pending": 0,
+          "total": 5094025288254
+        },
+        "persistent": {
+          "active": 0,
+          "available": 10933046870016,
+          "pending": 0,
+          "total": 10933046870016
+        },
+        "total": {
+          "active": 11811160064,
+          "available": 16015260998206,
+          "pending": 0,
+          "total": 16027072158270
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "pro6000se",
+        "ram": "96Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 1,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:51:58.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "tee/type",
+        "value": "cpu-gpu",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tee/platform",
+        "value": "sev-snp",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "region",
+        "value": "us-central",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "na-us-southwest",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "AES Services LLC",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "zblocker64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "https://status.aesservices.net",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "US",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "HOU",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc-6",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "datacenter",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "AES Services",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "amd",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/pro6000se",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/pro6000se/ram/96Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/pro6000se/ram/96Gi/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/pro6000se/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr5ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "AES Services",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "1000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "1000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "AES Services LLC",
+    "statusPage": "https://status.aesservices.net",
+    "locationRegion": "na-us-southwest",
+    "country": "US",
+    "city": "HOU",
+    "timezone": "utc-6",
+    "locationType": "datacenter",
+    "hostingProvider": "AES Services",
+    "hardwareCpu": "amd",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr5ecc",
+    "networkProvider": "AES Services",
+    "networkSpeedDown": 1000,
+    "networkSpeedUp": 1000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash15ksejj7g4su7ljufsg0a8eglvkje94z8qsh68a",
+    "name": "provider.akash-palmito.org",
+    "hostUri": "https://provider.akash-palmito.org:8443",
+    "createdHeight": 4777283,
+    "email": "akashpalmito@gmail.com",
+    "website": "www.akash-palmito.org",
+    "lastCheckDate": "2026-07-26T06:00:28.000Z",
+    "deploymentCount": 1,
+    "leaseCount": 37,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.0",
+    "ipRegion": "Florida",
+    "ipRegionCode": "FL",
+    "ipCountry": "United States",
+    "ipCountryCode": "US",
+    "ipLat": "26.3432",
+    "ipLon": "-80.2116",
+    "stats": {
+      "cpu": {
+        "active": 91950,
+        "available": 171650,
+        "pending": 4000,
+        "total": 267600
+      },
+      "gpu": {
+        "active": 0,
+        "available": 1,
+        "pending": 0,
+        "total": 1
+      },
+      "memory": {
+        "active": 160820928512,
+        "available": 218833541120,
+        "pending": 7073741824,
+        "total": 386728211456
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 534730840576,
+          "available": 5811609985212,
+          "pending": 12884901888,
+          "total": 6359225727676
+        },
+        "persistent": {
+          "active": 417726925824,
+          "available": 2234317012992,
+          "pending": 0,
+          "total": 2652043938816
+        },
+        "total": {
+          "active": 952457766400,
+          "available": 8045926998204,
+          "pending": 12884901888,
+          "total": 9011269666492
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "rtx4090",
+        "ram": "24Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 0.9989429012345679,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T06:00:28.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "region",
+        "value": "us-east",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "Akash Palmito",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "cpu",
+        "value": "amd",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "ip-lease",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "default",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/3/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/3/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "cuda",
+        "value": "12.9",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/4090",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/4090/ram/24Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/4090/ram/24Gi/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/4090/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "na-us-southeast",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "US",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc-4",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "2000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "2000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "email",
+        "value": "akashpalmito@gmail.com",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "marcau745",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "website",
+        "value": "www.akash-palmito.org",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "www.akash-palmito.org",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "FLL",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "mix",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "None",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "amd",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr5",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "ATT",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "Akash Palmito",
+    "statusPage": "www.akash-palmito.org",
+    "locationRegion": "na-us-southeast",
+    "country": "US",
+    "city": "FLL",
+    "timezone": "utc-4",
+    "locationType": "mix",
+    "hostingProvider": "None",
+    "hardwareCpu": "amd",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [
+      "Nvidia rtx-4090"
+    ],
+    "hardwareDisk": [
+      "hdd",
+      "ssd",
+      "nvme"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd",
+      "nvme"
+    ],
+    "hardwareMemory": "ddr5",
+    "networkProvider": "ATT",
+    "networkSpeedDown": 2000,
+    "networkSpeedUp": 2000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": true
+  },
+  {
+    "owner": "akash15tl6v6gd0nte0syyxnv57zmmspgju4c3xfmdhk",
+    "name": "provider.hurricane.akash.pub",
+    "hostUri": "https://provider.hurricane.akash.pub:8443",
+    "createdHeight": 9605459,
+    "email": "hosting@ovrclk.com",
+    "website": "https://akash.network",
+    "lastCheckDate": "2026-07-26T06:00:28.000Z",
+    "deploymentCount": 19,
+    "leaseCount": 75,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2",
+    "ipRegion": "California",
+    "ipRegionCode": "CA",
+    "ipCountry": "United States",
+    "ipCountryCode": "US",
+    "ipLat": "37.49",
+    "ipLon": "-121.931",
+    "stats": {
+      "cpu": {
+        "active": 86720,
+        "available": 3875,
+        "pending": 0,
+        "total": 90595
+      },
+      "gpu": {
+        "active": 0,
+        "available": 1,
+        "pending": 0,
+        "total": 1
+      },
+      "memory": {
+        "active": 164169349120,
+        "available": 8716890112,
+        "pending": 0,
+        "total": 172886239232
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 288530510848,
+          "available": 1678941141623,
+          "pending": 0,
+          "total": 1967471652471
+        },
+        "persistent": {
+          "active": 195421011968,
+          "available": 639491702784,
+          "pending": 0,
+          "total": 834912714752
+        },
+        "total": {
+          "active": 483951522816,
+          "available": 2318432844407,
+          "pending": 0,
+          "total": 2802384367223
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "t4",
+        "ram": "16Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 0.9999768518518518,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T06:00:28.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "cuda",
+        "value": "12.7",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "na-us-west",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "overclock",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "Akash Core Team",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "https://akash.network",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "US",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "FAT",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc-8",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "colo",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "Overclock",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/t4",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/t4/ram/16Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/t4/ram/16Gi/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/t4/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "BGP Blend",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "10000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "10000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "ip-lease",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "console/trials",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "datacenter",
+        "value": "us-west-fca-1",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "overclock",
+    "statusPage": "https://akash.network",
+    "locationRegion": "na-us-west",
+    "country": "US",
+    "city": "FAT",
+    "timezone": "utc-8",
+    "locationType": "colo",
+    "hostingProvider": "Overclock",
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [
+      "Nvidia t4"
+    ],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr4",
+    "networkProvider": "BGP Blend",
+    "networkSpeedDown": 10000,
+    "networkSpeedUp": 10000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": true
+  },
+  {
+    "owner": "akash175llqyjvxfle9qwt740vm46772dzaznpzgm576",
+    "name": "provider.cpu.aesservices.net",
+    "hostUri": "https://provider.cpu.aesservices.net:8443",
+    "createdHeight": 11508703,
+    "email": "info@aesservices.net",
+    "website": "https://aesservices.net",
+    "lastCheckDate": "2026-07-26T05:55:38.000Z",
+    "deploymentCount": 26,
+    "leaseCount": 55,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2",
+    "ipRegion": "Missouri",
+    "ipRegionCode": "MO",
+    "ipCountry": "United States",
+    "ipCountryCode": "US",
+    "ipLat": "38.6332",
+    "ipLon": "-90.2176",
+    "stats": {
+      "cpu": {
+        "active": 58900,
+        "available": 159770,
+        "pending": 0,
+        "total": 218670
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 104467188224,
+        "available": 422900565504,
+        "pending": 0,
+        "total": 527367753728
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 287286413824,
+          "available": 3677813543614,
+          "pending": 0,
+          "total": 3965099957438
+        },
+        "persistent": {
+          "active": 108552781824,
+          "available": 41308880896,
+          "pending": 0,
+          "total": 149861662720
+        },
+        "total": {
+          "active": 395839195648,
+          "available": 3719122424510,
+          "pending": 0,
+          "total": 4114961620158
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "p40",
+        "ram": "24Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 1,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:55:38.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "AES Services",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "zblocker64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "https://status.aesservices.net",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "na-us-southwest",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "US",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "DAL",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc-6",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "home",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "AES Services",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta2",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "Pavlov Media",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "1000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "1000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "AES Services",
+    "statusPage": "https://status.aesservices.net",
+    "locationRegion": "na-us-southwest",
+    "country": "US",
+    "city": "DAL",
+    "timezone": "utc-6",
+    "locationType": "home",
+    "hostingProvider": "AES Services",
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr4ecc",
+    "networkProvider": "Pavlov Media",
+    "networkSpeedDown": 1000,
+    "networkSpeedUp": 1000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash18ga02jzaq8cw52anyhzkwta5wygufgu6zsz6xc",
+    "name": "provider.europlots.com",
+    "hostUri": "https://provider.europlots.com:8443",
+    "createdHeight": 5613818,
+    "email": "europlots@gmail.com",
+    "website": "www.europlots.com",
+    "lastCheckDate": "2026-07-26T05:56:39.000Z",
+    "deploymentCount": 31,
+    "leaseCount": 39,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2",
+    "ipRegion": "City of Zagreb",
+    "ipRegionCode": "21",
+    "ipCountry": "Croatia",
+    "ipCountryCode": "HR",
+    "ipLat": "45.8293",
+    "ipLon": "15.9793",
+    "stats": {
+      "cpu": {
+        "active": 37000,
+        "available": 107645,
+        "pending": 311600,
+        "total": 456245
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 1,
+        "total": 1
+      },
+      "memory": {
+        "active": 164471339008,
+        "available": 564265000960,
+        "pending": 301490458624,
+        "total": 1030226798592
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 252471339008,
+          "available": 4059411734809,
+          "pending": 562856848384,
+          "total": 4874739922201
+        },
+        "persistent": {
+          "active": 486405046272,
+          "available": 6251012423680,
+          "pending": 150323855360,
+          "total": 6887741325312
+        },
+        "total": {
+          "active": 738876385280,
+          "available": 10310424158489,
+          "pending": 713180703744,
+          "total": 11762481247513
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "rtx3090",
+        "ram": "24Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 0.9964583333333333,
+    "uptime30d": 0.9789922839506173,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:56:39.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "email",
+        "value": "europlots@gmail.com",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc+2",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "office",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "eu-south",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "amd",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "HR",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "Zagreb",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "www.europlots.ccom",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3090",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3090/ram/24Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3090/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3090/ram/24Gi/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3090/interface/pcie/ram/24Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "cuda",
+        "value": "13",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "europlots",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "Telemach",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "2000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "2000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "europlots",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "ip-lease",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "shimpa",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "europlots",
+    "statusPage": "www.europlots.ccom",
+    "locationRegion": "eu-south",
+    "country": "HR",
+    "city": "Zagreb",
+    "timezone": "utc+2",
+    "locationType": "office",
+    "hostingProvider": "europlots",
+    "hardwareCpu": "amd",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr4ecc",
+    "networkProvider": "Telemach",
+    "networkSpeedDown": 2000,
+    "networkSpeedUp": 2000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": true
+  },
+  {
+    "owner": "akash1aaul837r7en7hpk9wv2svg8u78fdq0t2j2e82z",
+    "name": "provider.h6i-dedicated.eu-se-1.digitalfrontier.so",
+    "hostUri": "https://provider.h6i-dedicated.eu-se-1.digitalfrontier.so:8443",
+    "createdHeight": 23767274,
+    "email": "admin@digitalfrontier.so",
+    "website": "https://digitalfrontier.so",
+    "lastCheckDate": "2026-07-26T05:58:19.000Z",
+    "deploymentCount": 4,
+    "leaseCount": 52,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2-df.2",
+    "ipRegion": "Sofia-Capital",
+    "ipRegionCode": "22",
+    "ipCountry": "Bulgaria",
+    "ipCountryCode": "BG",
+    "ipLat": "42.6977",
+    "ipLon": "23.3219",
+    "stats": {
+      "cpu": {
+        "active": 107550,
+        "available": 295030,
+        "pending": 4500,
+        "total": 407080
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 195979340288,
+        "available": 945704318464,
+        "pending": 17716740096,
+        "total": 1159400398848
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 557112281600,
+          "available": 4733277323041,
+          "pending": 44023414784,
+          "total": 5334413019425
+        },
+        "persistent": {
+          "active": 252329328640,
+          "available": 452450451456,
+          "pending": 0,
+          "total": 704779780096
+        },
+        "total": {
+          "active": 809441610240,
+          "available": 5185727774497,
+          "pending": 44023414784,
+          "total": 6039192799521
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.9996511243386244,
+    "uptime30d": 0.9957889660493827,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:58:19.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "eu-east",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "eu-southeast",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "digital frontier",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "email",
+        "value": "admin@digitalfrontier.so",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "cmartins88",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "website",
+        "value": "https://digitalfrontier.so",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "https://digitalfrontier.so",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "BG",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "SOF",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "datacenter",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc+2",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "alphavps",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hardware-cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hardware-cpu-arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hardware-memory",
+        "value": "ddr4",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hardware-disk",
+        "value": "nvme",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage-type",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "Alphavps",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "1000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "1000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "ip-lease",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "digital frontier",
+    "statusPage": "https://digitalfrontier.so",
+    "locationRegion": "eu-southeast",
+    "country": "BG",
+    "city": "SOF",
+    "timezone": "utc+2",
+    "locationType": "datacenter",
+    "hostingProvider": "alphavps",
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr4ecc",
+    "networkProvider": "Alphavps",
+    "networkSpeedDown": 1000,
+    "networkSpeedUp": 1000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": true
+  },
+  {
+    "owner": "akash1cvcfyadrm6gcghzspyhacw924c90lwnjkhcglm",
+    "name": "provider.proxyua.top",
+    "hostUri": "https://provider.proxyua.top:8443",
+    "createdHeight": 24218017,
+    "email": "admin@proxyua.top",
+    "website": "https://proxyua.top",
+    "lastCheckDate": "2026-07-26T05:48:40.000Z",
+    "deploymentCount": 0,
+    "leaseCount": 0,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2",
+    "ipRegion": "Dnipropetrovsk Oblast",
+    "ipRegionCode": "12",
+    "ipCountry": "Ukraine",
+    "ipCountryCode": "UA",
+    "ipLat": "48.4604",
+    "ipLon": "35.033",
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 48550,
+        "pending": 8000,
+        "total": 56550
+      },
+      "gpu": {
+        "active": 0,
+        "available": 1,
+        "pending": 0,
+        "total": 1
+      },
+      "memory": {
+        "active": 0,
+        "available": 148970147840,
+        "pending": 8000000000,
+        "total": 156970147840
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 478376381664,
+          "pending": 10000000000,
+          "total": 488376381664
+        },
+        "persistent": {
+          "active": 0,
+          "available": 996752763328,
+          "pending": 0,
+          "total": 996752763328
+        },
+        "total": {
+          "active": 0,
+          "available": 1475129144992,
+          "pending": 10000000000,
+          "total": 1485129144992
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "rtx4090",
+        "ram": "24Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 0.9963244047619048,
+    "uptime30d": 0.9977453703703704,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:48:40.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "eu-west",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": []
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "proxyua",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "email",
+        "value": "admin@proxyua.top",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": ".Kramd",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "website",
+        "value": "https://proxyua.top",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "https://proxyua.top",
+        "auditedBy": []
+      },
+      {
+        "key": "location-region",
+        "value": "eastern-europe",
+        "auditedBy": []
+      },
+      {
+        "key": "location-city",
+        "value": "kyiv",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "IEV",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "ua",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc+3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "home",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "netlan",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "netlan",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "500",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "500",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": []
+      },
+      {
+        "key": "cuda",
+        "value": "13.0",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4090",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4090/ram/24Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4090/interface/pcie",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4090/ram/24Gi/interface/pcie",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": []
+      }
+    ],
+    "host": "akash",
+    "organization": "proxyua",
+    "statusPage": "https://proxyua.top",
+    "locationRegion": "eastern-europe",
+    "country": "ua",
+    "city": "IEV",
+    "timezone": "utc+3",
+    "locationType": "home",
+    "hostingProvider": "netlan",
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr4ecc",
+    "networkProvider": "netlan",
+    "networkSpeedDown": 500,
+    "networkSpeedUp": 500,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": true
+  },
+  {
+    "owner": "akash1kqzpqqhm39umt06wu8m4hx63v5hefhrfmjf9dj",
+    "name": "provider.dal.leet.haus",
+    "hostUri": "https://provider.dal.leet.haus:8443",
+    "createdHeight": 16956090,
+    "email": "provider@leethaus.net",
+    "website": "provider.dal.leet.haus",
+    "lastCheckDate": "2026-07-26T05:54:18.000Z",
+    "deploymentCount": 0,
+    "leaseCount": 6,
+    "cosmosSdkVersion": "0.53.5",
+    "akashVersion": "0.11.2",
+    "ipRegion": "Texas",
+    "ipRegionCode": "TX",
+    "ipCountry": "United States",
+    "ipCountryCode": "US",
+    "ipLat": "32.7724",
+    "ipLon": "-96.8172",
+    "stats": {
+      "cpu": {
+        "active": 9700,
+        "available": 564450,
+        "pending": 0,
+        "total": 574150
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 19133048832,
+        "available": 800376350720,
+        "pending": 0,
+        "total": 819509399552
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 142174650368,
+          "available": 7869189203383,
+          "pending": 0,
+          "total": 8011363853751
+        },
+        "persistent": {
+          "active": 0,
+          "available": 16220607741952,
+          "pending": 0,
+          "total": 16220607741952
+        },
+        "total": {
+          "active": 142174650368,
+          "available": 24089796945335,
+          "pending": 0,
+          "total": 24231971595703
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 0.9998726851851852,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:54:18.000Z",
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "us-central",
+        "auditedBy": []
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": []
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": []
+      },
+      {
+        "key": "location-type",
+        "value": "datacenter",
+        "auditedBy": []
+      },
+      {
+        "key": "country",
+        "value": "US",
+        "auditedBy": []
+      },
+      {
+        "key": "organization",
+        "value": "Leethaus",
+        "auditedBy": []
+      },
+      {
+        "key": "network-speed-up",
+        "value": "1000",
+        "auditedBy": []
+      },
+      {
+        "key": "network-speed-down",
+        "value": "1000",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4ecc",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta2",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "beta1",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "ip-lease",
+        "value": "true",
+        "auditedBy": []
+      }
+    ],
+    "host": "akash",
+    "organization": "Leethaus",
+    "statusPage": null,
+    "locationRegion": null,
+    "country": "US",
+    "city": null,
+    "timezone": null,
+    "locationType": "datacenter",
+    "hostingProvider": null,
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr4ecc",
+    "networkProvider": null,
+    "networkSpeedDown": 1000,
+    "networkSpeedUp": 1000,
+    "tier": "community",
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1l9fumzf7f0shvl8vag9v3mkwgexn7agpx40elv",
+    "name": "58.111.97.208",
+    "hostUri": "https://58.111.97.208:8443",
+    "createdHeight": 23729570,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-26T05:48:39.000Z",
+    "deploymentCount": 24,
+    "leaseCount": 86,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.0",
+    "ipRegion": "New South Wales",
+    "ipRegionCode": "NSW",
+    "ipCountry": "Australia",
+    "ipCountryCode": "AU",
+    "ipLat": "-33.7936",
+    "ipLon": "150.9133",
+    "stats": {
+      "cpu": {
+        "active": 114300,
+        "available": 126935,
+        "pending": 4500,
+        "total": 245735
+      },
+      "gpu": {
+        "active": 0,
+        "available": 1,
+        "pending": 0,
+        "total": 1
+      },
+      "memory": {
+        "active": 194733401856,
+        "available": 1434092143464,
+        "pending": 6979321856,
+        "total": 1635804867176
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 1197547003136,
+          "available": 5189178905902,
+          "pending": 18253611008,
+          "total": 6404979520046
+        },
+        "persistent": {
+          "active": 148176371712,
+          "available": 6071259758592,
+          "pending": 0,
+          "total": 6219436130304
+        },
+        "total": {
+          "active": 1345723374848,
+          "available": 11260438664494,
+          "pending": 18253611008,
+          "total": 12624415650350
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "rtx3090",
+        "ram": "24Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 1,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:48:39.000Z",
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "organization",
+        "value": "jjozzietech",
+        "auditedBy": []
+      },
+      {
+        "key": "region",
+        "value": "au",
+        "auditedBy": []
+      }
+    ],
+    "host": null,
+    "organization": "jjozzietech",
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1m2500mqwk5xygp2yagycdjawrt082f9zxw6eum",
+    "name": null,
+    "hostUri": "https://buidl.life:8443",
+    "createdHeight": 5004046,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T18:13:17.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14271164021164018,
+    "uptime30d": 0.03318788580246912,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [],
+    "host": null,
+    "organization": null,
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1m3eada72k5md56ywp48ef7yjpxmfajwe063nke",
+    "name": "provider.a100.hou.dd.akash.pub",
+    "hostUri": "https://provider.a100.hou.dd.akash.pub:8443",
+    "createdHeight": 19312983,
+    "email": "hosting@ovrclk.com",
+    "website": "https://akash.network",
+    "lastCheckDate": "2026-07-26T05:48:38.000Z",
+    "deploymentCount": 0,
+    "leaseCount": 0,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.16.0-rc5",
+    "ipRegion": "Texas",
+    "ipRegionCode": "TX",
+    "ipCountry": "United States",
+    "ipCountryCode": "US",
+    "ipLat": "29.7646",
+    "ipLon": "-95.3657",
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 780300,
+        "pending": 0,
+        "total": 780300
+      },
+      "gpu": {
+        "active": 0,
+        "available": 32,
+        "pending": 0,
+        "total": 32
+      },
+      "memory": {
+        "active": 0,
+        "available": 4211842725888,
+        "pending": 0,
+        "total": 4211842725888
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 1655524476008,
+          "pending": 0,
+          "total": 1655524476008
+        },
+        "persistent": {
+          "active": 0,
+          "available": 18232555601920,
+          "pending": 0,
+          "total": 18232555601920
+        },
+        "total": {
+          "active": 0,
+          "available": 19888080077928,
+          "pending": 0,
+          "total": 19888080077928
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "a100",
+        "ram": "80Gi",
+        "interface": "SXM4"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 0.2856547619047619,
+    "uptime30d": 0.06662229938271602,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:48:38.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "cuda",
+        "value": "13",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "na-us-southwest",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "overclock",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "discord-username",
+        "value": "Akash Core Team",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "status-page",
+        "value": "https://akash.network",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "US",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "HOU",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "timezone",
+        "value": "utc-6",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "datacenter",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "hosting-provider",
+        "value": "Overclock",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/a100",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/a100/ram/80Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/a100/ram/80Gi/interface/sxm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/a100/interface/sxm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu-interconnect",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu-interconnect/fabric/infiniband",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr5ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-provider",
+        "value": "BGP Blend",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "10000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "10000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-shm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-ip",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-endpoint-custom-domain",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "feat-persistent-storage",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "datacenter",
+        "value": "us-southwest-hou-1",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "overclock",
+    "statusPage": "https://akash.network",
+    "locationRegion": "na-us-southwest",
+    "country": "US",
+    "city": "HOU",
+    "timezone": "utc-6",
+    "locationType": "datacenter",
+    "hostingProvider": "Overclock",
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [
+      "Nvidia a100"
+    ],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": true,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr5ecc",
+    "networkProvider": "BGP Blend",
+    "networkSpeedDown": 10000,
+    "networkSpeedUp": 10000,
+    "tier": "community",
+    "featEndpointCustomDomain": true,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1r2qu8gp25zszth9qxtck54ctp278r4aqnx4mwd",
+    "name": null,
+    "hostUri": "https://vp28.praetorapp.com:8443",
+    "createdHeight": 6402093,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T19:04:17.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14279596560846564,
+    "uptime30d": 0.03322299382716054,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [],
+    "host": null,
+    "organization": null,
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1rdyul52yc42vd8vhguc0t9ryug9ftf2zut8jxa",
+    "name": null,
+    "hostUri": "https://provider.akashian.io",
+    "createdHeight": 902841,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T18:34:47.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14271164021164018,
+    "uptime30d": 0.03317631172839508,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "us-west-demo-caleb",
+        "auditedBy": []
+      }
+    ],
+    "host": null,
+    "organization": null,
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1svfr9xarfkcxwdnx32nvl8cs9rfruu4nd56c4f",
+    "name": "provider.h100.ams2.val.akash.pub",
+    "hostUri": "https://provider.h100.ams2.val.akash.pub:8443",
+    "createdHeight": 20511554,
+    "email": "hosting@ovrclk.com",
+    "website": "https://akash.network",
+    "lastCheckDate": "2026-07-26T05:56:39.000Z",
+    "deploymentCount": 4,
+    "leaseCount": 4,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2",
+    "ipRegion": "North Holland",
+    "ipRegionCode": "NH",
+    "ipCountry": "The Netherlands",
+    "ipCountryCode": "NL",
+    "ipLat": "52.352",
+    "ipLon": "4.9392",
+    "stats": {
+      "cpu": {
+        "active": 32000,
+        "available": 50040,
+        "pending": 0,
+        "total": 82040
+      },
+      "gpu": {
+        "active": 4,
+        "available": 4,
+        "pending": 0,
+        "total": 8
+      },
+      "memory": {
+        "active": 137438953472,
+        "available": 1973792194560,
+        "pending": 0,
+        "total": 2111231148032
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 274877906944,
+          "available": 6962823755425,
+          "pending": 0,
+          "total": 7237701662369
+        },
+        "persistent": {
+          "active": 566935683072,
+          "available": 21197303578624,
+          "pending": 0,
+          "total": 21764239261696
+        },
+        "total": {
+          "active": 841813590016,
+          "available": 28160127334049,
+          "pending": 0,
+          "total": 29001940924065
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "h100",
+        "ram": "80Gi",
+        "interface": "SXM5"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 0.9906746031746032,
+    "uptime30d": 0.5478584104938271,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T05:56:39.000Z",
+    "isAudited": true,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "na-ca-atlantic",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "overclock",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "country",
+        "value": "NL",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "city",
+        "value": "AMS",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "location-type",
+        "value": "datacenter",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "intel",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/h100",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/h100/ram/80Gi",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/h100/ram/80Gi/interface/sxm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/h100/interface/sxm",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr5ecc",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-up",
+        "value": "10000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "network-speed-down",
+        "value": "10000",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "cuda",
+        "value": "12.8",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      },
+      {
+        "key": "datacenter",
+        "value": "eu-west-ams-1",
+        "auditedBy": [
+          "akash1365yvmc4s7awdyj3n2sav7xfx76adc6dnmlx63"
+        ]
+      }
+    ],
+    "host": "akash",
+    "organization": "overclock",
+    "statusPage": null,
+    "locationRegion": null,
+    "country": "NL",
+    "city": "AMS",
+    "timezone": null,
+    "locationType": "datacenter",
+    "hostingProvider": null,
+    "hardwareCpu": "intel",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [
+      "Nvidia h100"
+    ],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": "ddr5ecc",
+    "networkProvider": null,
+    "networkSpeedDown": 10000,
+    "networkSpeedUp": 10000,
+    "tier": "community",
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1swxj75e8tz2nuepnqdas787h3eqfmhyh8lak8g",
+    "name": "provider.datanode.uk",
+    "hostUri": "https://provider.datanode.uk:8443",
+    "createdHeight": 24874899,
+    "email": "contact@datanode.uk",
+    "website": "www.datanode.uk",
+    "lastCheckDate": "2026-07-26T06:01:49.000Z",
+    "deploymentCount": 2,
+    "leaseCount": 3,
+    "cosmosSdkVersion": "0.53.6",
+    "akashVersion": "0.14.2",
+    "ipRegion": "England",
+    "ipRegionCode": "ENG",
+    "ipCountry": "United Kingdom",
+    "ipCountryCode": "GB",
+    "ipLat": "51.1189",
+    "ipLon": "-0.0818",
+    "stats": {
+      "cpu": {
+        "active": 1100,
+        "available": 11890,
+        "pending": 0,
+        "total": 12990
+      },
+      "gpu": {
+        "active": 0,
+        "available": 1,
+        "pending": 0,
+        "total": 1
+      },
+      "memory": {
+        "active": 1073741824,
+        "available": 56851447808,
+        "pending": 0,
+        "total": 57925189632
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 1207959552,
+          "available": 500236368708,
+          "pending": 0,
+          "total": 501444328260
+        },
+        "persistent": {
+          "active": 0,
+          "available": 938362732544,
+          "pending": 0,
+          "total": 938362732544
+        },
+        "total": {
+          "active": 1207959552,
+          "available": 1438599101252,
+          "pending": 0,
+          "total": 1439807060804
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "rtx3060",
+        "ram": "12Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 1,
+    "uptime30d": 0.9954000771604938,
+    "isValidVersion": true,
+    "isOnline": true,
+    "lastOnlineDate": "2026-07-26T06:01:49.000Z",
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "uk-south",
+        "auditedBy": []
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": []
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": []
+      },
+      {
+        "key": "organization",
+        "value": "DataNode UK",
+        "auditedBy": []
+      },
+      {
+        "key": "cuda-version",
+        "value": "13.0",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/class",
+        "value": "beta3",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/1/persistent",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3060",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3060/ram/12Gi",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3060/interface/pcie",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx3060/interface/pcie/ram/12Gi",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/class",
+        "value": "ram",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/2/persistent",
+        "value": "false",
+        "auditedBy": []
+      }
+    ],
+    "host": "akash",
+    "organization": "DataNode UK",
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "hdd",
+      "ssd"
+    ],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [
+      "hdd",
+      "ssd"
+    ],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": "community",
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1u5cdg7k3gl43mukca4aeultuz8x2j68mgwn28e",
+    "name": null,
+    "hostUri": "https://provider.d3akash.cloud:8443",
+    "createdHeight": 3071591,
+    "email": "info@d3akash.cloud",
+    "website": "https://www.d3akash.cloud",
+    "lastCheckDate": "2026-07-25T16:54:37.000Z",
+    "deploymentCount": 0,
+    "leaseCount": 45,
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": "Bern",
+    "ipRegionCode": "BE",
+    "ipCountry": "Switzerland",
+    "ipCountryCode": "CH",
+    "ipLat": "47.2455",
+    "ipLon": "7.7622",
+    "stats": {
+      "cpu": {
+        "active": 60450,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 111154125824,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 206537178112,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 206537178112,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [
+      {
+        "vendor": "nvidia",
+        "model": "rtx4060ti",
+        "ram": "16Gi",
+        "interface": "PCIe"
+      }
+    ],
+    "uptime1d": 1,
+    "uptime7d": 0.1428273809523809,
+    "uptime30d": 0.03329629629629627,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": "2026-01-31T14:59:50.000Z",
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": [
+          "akash1nxq8gmsw2vlz3m68qvyvcf3kh6q269ajvqw6y0",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "organization",
+        "value": "d3akash.cloud",
+        "auditedBy": [
+          "akash1nxq8gmsw2vlz3m68qvyvcf3kh6q269ajvqw6y0",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "location-region",
+        "value": "eu-central",
+        "auditedBy": []
+      },
+      {
+        "key": "country",
+        "value": "CH",
+        "auditedBy": []
+      },
+      {
+        "key": "city",
+        "value": "ZRH",
+        "auditedBy": []
+      },
+      {
+        "key": "timezone",
+        "value": "utc+1",
+        "auditedBy": []
+      },
+      {
+        "key": "location-type",
+        "value": "home",
+        "auditedBy": []
+      },
+      {
+        "key": "hosting-provider",
+        "value": "owned",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/cpu",
+        "value": "amd",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/cpu/arch",
+        "value": "x86-64",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/memory",
+        "value": "ddr4",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu",
+        "value": "nvidia",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4060ti",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4060ti/ram/16Gi",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4060ti/ram/16Gi/interface/pcie",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/gpu/vendor/nvidia/model/rtx4060ti/interface/pcie",
+        "value": "true",
+        "auditedBy": []
+      },
+      {
+        "key": "network-provider",
+        "value": "iway.ch",
+        "auditedBy": []
+      },
+      {
+        "key": "network-speed-up",
+        "value": "100",
+        "auditedBy": []
+      },
+      {
+        "key": "network-speed-down",
+        "value": "400",
+        "auditedBy": []
+      },
+      {
+        "key": "capabilities/storage/3/class",
+        "value": "beta3",
+        "auditedBy": []
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": [
+          "akash1nxq8gmsw2vlz3m68qvyvcf3kh6q269ajvqw6y0",
+          "akash18qa2a2ltfyvkyj0ggj3hkvuj6twzyumuaru9s4"
+        ]
+      },
+      {
+        "key": "email",
+        "value": "info@d3akash.cloud",
+        "auditedBy": []
+      },
+      {
+        "key": "status-page",
+        "value": "https://status.d3akash.cloud",
+        "auditedBy": []
+      },
+      {
+        "key": "website",
+        "value": "https://www.d3akash.cloud",
+        "auditedBy": []
+      }
+    ],
+    "host": "akash",
+    "organization": "d3akash.cloud",
+    "statusPage": "https://status.d3akash.cloud",
+    "locationRegion": "eu-central",
+    "country": "CH",
+    "city": "ZRH",
+    "timezone": "utc+1",
+    "locationType": "home",
+    "hostingProvider": "owned",
+    "hardwareCpu": "amd",
+    "hardwareCpuArch": "x86-64",
+    "hardwareGpuVendor": "nvidia",
+    "hardwareGpuModels": [],
+    "hardwareDisk": [
+      "nvme"
+    ],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": "ddr4",
+    "networkProvider": "iway.ch",
+    "networkSpeedDown": 400,
+    "networkSpeedUp": 100,
+    "tier": "community",
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1vj3ldfwa7m0kx8s9sfg9qqxteq9q0aalzwajmq",
+    "name": null,
+    "hostUri": "https://provider.akashinator.net:8443",
+    "createdHeight": 8513915,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T18:11:47.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.1428125,
+    "uptime30d": 0.03322685185185181,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [],
+    "host": null,
+    "organization": null,
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1w835rmzdes9lqt80y0g97pq0m9dmcp3d92ayw8",
+    "name": null,
+    "hostUri": "https://provider.akash.pro:8443",
+    "createdHeight": 23110826,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T17:04:57.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14279431216931215,
+    "uptime30d": 0.033253858024691385,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "us-west",
+        "auditedBy": []
+      },
+      {
+        "key": "host",
+        "value": "akash",
+        "auditedBy": []
+      },
+      {
+        "key": "tier",
+        "value": "community",
+        "auditedBy": []
+      },
+      {
+        "key": "organization",
+        "value": "damiannode",
+        "auditedBy": []
+      },
+      {
+        "key": "arch",
+        "value": "arm64",
+        "auditedBy": []
+      },
+      {
+        "key": "cpu",
+        "value": "apple-m2",
+        "auditedBy": []
+      }
+    ],
+    "host": "akash",
+    "organization": "damiannode",
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": "community",
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  },
+  {
+    "owner": "akash1ykxzzu332txz8zsfew7z77wgsdyde75wgugntn",
+    "name": null,
+    "hostUri": "https://provider.akashprovider.com",
+    "createdHeight": 1001040,
+    "email": null,
+    "website": null,
+    "lastCheckDate": "2026-07-25T19:46:12.000Z",
+    "cosmosSdkVersion": null,
+    "akashVersion": null,
+    "ipRegion": null,
+    "ipRegionCode": null,
+    "ipCountry": null,
+    "ipCountryCode": null,
+    "ipLat": null,
+    "ipLon": null,
+    "stats": {
+      "cpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "gpu": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "memory": {
+        "active": 0,
+        "available": 0,
+        "pending": 0,
+        "total": 0
+      },
+      "storage": {
+        "ephemeral": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "persistent": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        },
+        "total": {
+          "active": 0,
+          "available": 0,
+          "pending": 0,
+          "total": 0
+        }
+      }
+    },
+    "gpuModels": [],
+    "uptime1d": 1,
+    "uptime7d": 0.14274470899470904,
+    "uptime30d": 0.033192129629629585,
+    "isValidVersion": false,
+    "isOnline": false,
+    "lastOnlineDate": null,
+    "isAudited": false,
+    "attributes": [
+      {
+        "key": "region",
+        "value": "australia-east-akash-provider",
+        "auditedBy": []
+      }
+    ],
+    "host": null,
+    "organization": null,
+    "statusPage": null,
+    "locationRegion": null,
+    "country": null,
+    "city": null,
+    "timezone": null,
+    "locationType": null,
+    "hostingProvider": null,
+    "hardwareCpu": null,
+    "hardwareCpuArch": null,
+    "hardwareGpuVendor": null,
+    "hardwareGpuModels": [],
+    "hardwareDisk": [],
+    "featPersistentStorage": false,
+    "featPersistentStorageType": [],
+    "hardwareMemory": null,
+    "networkProvider": null,
+    "networkSpeedDown": 0,
+    "networkSpeedUp": 0,
+    "tier": null,
+    "featEndpointCustomDomain": false,
+    "workloadSupportChia": false,
+    "workloadSupportChiaCapabilities": [],
+    "featEndpointIp": false
+  }
+]

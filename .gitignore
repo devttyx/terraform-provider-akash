@@ -30,3 +30,6 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+_docs
+# Built provider binary
+terraform-provider-akash

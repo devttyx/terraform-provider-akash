@@ -1,0 +1,1 @@
+{"error":"UnprocessableEntityError","message":"manifest cross-validation error: group \"dcloud\": service \"web\": CPU resources mismatch for ID 1\n","code":"unknown_error","type":"client_error"}
