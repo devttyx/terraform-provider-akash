@@ -9,11 +9,13 @@ import (
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework-timeouts/resource/timeouts"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/float64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -24,8 +26,9 @@ import (
 )
 
 var (
-	_ resource.Resource              = (*deploymentResource)(nil)
-	_ resource.ResourceWithConfigure = (*deploymentResource)(nil)
+	_ resource.Resource                = (*deploymentResource)(nil)
+	_ resource.ResourceWithConfigure   = (*deploymentResource)(nil)
+	_ resource.ResourceWithImportState = (*deploymentResource)(nil)
 )
 
 type deploymentResource struct {
@@ -62,7 +65,20 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 	stable := []planmodifier.String{stringplanmodifier.UseStateForUnknown()}
 
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "An Akash deployment: an SDL submitted to the network, a bid accepted, and a lease held open against an escrow deposit.",
+		MarkdownDescription: "An Akash deployment: an SDL submitted to the network, a bid accepted, and a lease held open against an escrow deposit.\n\n" +
+			"~> **This resource costs real money.** Creating it funds an escrow from your Console credits and bills " +
+			"against it until the lease is closed. A `closed` deployment is removed from state on the next refresh, " +
+			"whether Terraform closed it or the network did.\n\n" +
+			"~> **Out-of-band SDL changes are invisible.** The Console API never returns a deployment's SDL, so an " +
+			"out-of-band edit — through the Console, or by anyone else holding the key — produces no drift and no plan. " +
+			"Terraform reports only what it last applied. If you suspect the running deployment no longer matches this " +
+			"configuration, replace it rather than trusting an empty plan.\n\n" +
+			"~> **Import cannot recover everything.** `terraform import` and `import {}` adopt a deployment by its " +
+			"`dseq` and populate every computed field, and `deposit` is recovered from the escrow. Terraform **cannot " +
+			"recover the `sdl`** — the API does not return it — so write it into the configuration before importing. " +
+			"The first apply afterwards sends it as an in-place update, never a replacement.\n\n" +
+			"~> **Changing `deposit` replaces the deployment.** There is no top-up endpoint; a deposit is accepted only " +
+			"when the deployment is created. Topping up through the Console is invisible to Terraform and produces no plan.",
 		Attributes: map[string]schema.Attribute{
 			"sdl": schema.StringAttribute{
 				MarkdownDescription: "The deployment's SDL, as YAML. Validated only for being non-empty and parseable; the API performs the real validation. **Stored in state**, so any secret in its environment variables is stored too.",
@@ -71,8 +87,20 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 				Validators:          []validator.String{sdlValidator{}},
 			},
 			"deposit": schema.Float64Attribute{
-				MarkdownDescription: "Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain.",
+				MarkdownDescription: "Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. There is no top-up endpoint, so **changing this replaces the deployment**.",
 				Required:            true,
+				PlanModifiers: []planmodifier.Float64{float64planmodifier.RequiresReplaceIf(
+					// The deposit is only ever accepted by POST /v1/deployments;
+					// PUT takes the SDL alone. Recording an edited value without
+					// replacing would claim a deposit that never reached the chain.
+					// A null prior is the import case and must be adopted from
+					// config silently — replacing there destroys a live deployment.
+					func(_ context.Context, req planmodifier.Float64Request, resp *float64planmodifier.RequiresReplaceIfFuncResponse) {
+						resp.RequiresReplace = !req.StateValue.IsNull()
+					},
+					"a changed deposit replaces the deployment",
+					"A changed `deposit` replaces the deployment: the Console API accepts a deposit only when the deployment is created.",
+				)},
 			},
 
 			"provider_address": schema.StringAttribute{
@@ -93,13 +121,13 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 				MarkdownDescription: "How long to wait for a matching bid, as a Go duration. Defaults to `5m`.",
 				Optional:            true,
 				Computed:            true,
-				Default:             stringdefault.StaticString("5m"),
+				Default:             stringdefault.StaticString(defaultBidTimeout),
 			},
 			"poll_interval": schema.StringAttribute{
 				MarkdownDescription: "How often to poll for bids and for readiness, as a Go duration. Defaults to `10s`.",
 				Optional:            true,
 				Computed:            true,
-				Default:             stringdefault.StaticString("10s"),
+				Default:             stringdefault.StaticString(defaultPollInterval),
 			},
 
 			"id": schema.StringAttribute{
@@ -198,6 +226,20 @@ const (
 	// closeTimeout bounds the best-effort close after a failed create. It gets
 	// its own deadline because the create context is usually already expired.
 	closeTimeout = 2 * time.Minute
+)
+
+// timeoutAttrTypes mirrors the timeouts block's own attribute types.
+var timeoutAttrTypes = map[string]attr.Type{
+	"create": types.StringType,
+	"update": types.StringType,
+	"delete": types.StringType,
+}
+
+// Defaults for the client-side polling knobs. They are named so the schema and
+// the import path cannot drift apart.
+const (
+	defaultBidTimeout   = "5m"
+	defaultPollInterval = "10s"
 )
 
 // stateClosed is the terminal deployment state. It is reported with HTTP 200
@@ -426,6 +468,43 @@ func (r *deploymentResource) Read(ctx context.Context, req resource.ReadRequest,
 
 	resp.Diagnostics.Append(state.refresh(ctx, dseq, status)...)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+}
+
+// ImportState adopts an existing deployment by dseq, for both `terraform
+// import` and an `import {}` block.
+func (r *deploymentResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	dseq := req.ID
+
+	status, err := r.client.GetDeployment(ctx, dseq)
+	if err != nil {
+		resp.Diagnostics.AddError("Deployment could not be imported", fmt.Sprintf("Deployment %s: %s", dseq, err))
+		return
+	}
+
+	// A zero timeouts.Value carries no object type at all, which the framework
+	// rejects; an import has no timeouts configured, so it is explicitly null.
+	// The polling knobs are client-side only and the API knows nothing about
+	// them, so they take their defaults. Leaving them null breaks a destroy that
+	// follows an import directly: Delete reads poll_interval from state.
+	m := deploymentModel{
+		WaitForReady: types.BoolValue(true),
+		BidTimeout:   types.StringValue(defaultBidTimeout),
+		PollInterval: types.StringValue(defaultPollInterval),
+		Timeouts:     timeouts.Value{Object: types.ObjectNull(timeoutAttrTypes)},
+	}
+	resp.Diagnostics.Append(m.refresh(ctx, dseq, status)...)
+
+	// deposit is derived here and only here. The ordinary Read must never
+	// refresh it: combined with the RequiresReplaceIf below, a Console top-up
+	// would present a known-and-differing prior and replace a live deployment.
+	deposit, err := status.Deposit()
+	if err != nil {
+		resp.Diagnostics.AddError("Deployment escrow could not be read", fmt.Sprintf("Deployment %s: %s", dseq, err))
+		return
+	}
+	m.Deposit = types.Float64Value(deposit)
+
+	resp.Diagnostics.Append(resp.State.Set(ctx, &m)...)
 }
 
 func (r *deploymentResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {

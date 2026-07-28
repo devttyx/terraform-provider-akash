@@ -1,0 +1,76 @@
+version: 2
+
+# The Terraform Registry is strict about artifact naming and about the
+# checksum signature. Everything below that looks arbitrary is a registry
+# requirement, not a preference.
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+    # The registry serves one binary per platform and refuses anything with a
+    # dynamic link, so the build is fully static and reproducible.
+    flags:
+      - -trimpath
+    ldflags:
+      - '-s -w -X main.version={{.Version}}'
+    goos:
+      - darwin
+      - freebsd
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+      - '386'
+      - arm
+    goarm:
+      - '7'
+    ignore:
+      - goos: darwin
+        goarch: '386'
+      - goos: darwin
+        goarch: arm
+    binary: '{{ .ProjectName }}_v{{ .Version }}'
+
+archives:
+  - formats: [zip]
+    # terraform-provider-akash_0.1.0_linux_amd64.zip — the registry parses the
+    # platform out of this name, so it cannot carry a v prefix on the version.
+    name_template: '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
+
+checksum:
+  name_template: '{{ .ProjectName }}_{{ .Version }}_SHA256SUMS'
+  algorithm: sha256
+  extra_files:
+    - glob: 'terraform-registry-manifest.json'
+      name_template: '{{ .ProjectName }}_{{ .Version }}_manifest.json'
+
+signs:
+  - artifacts: checksum
+    args:
+      # GPG_FINGERPRINT selects the key; the passphrase arrives on stdin so it
+      # never reaches the process table or the run log.
+      - "--batch"
+      - "--local-user"
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - "--output"
+      - "${signature}"
+      - "--detach-sign"
+      - "${artifact}"
+
+release:
+  # v0.x is pre-1.0: published, but the registry marks it a prerelease only if
+  # the tag says so.
+  draft: false
+  # The registry reads the protocol version from this manifest before it will
+  # index the release at all.
+  extra_files:
+    - glob: 'terraform-registry-manifest.json'
+      name_template: '{{ .ProjectName }}_{{ .Version }}_manifest.json'
+
+changelog:
+  disable: true

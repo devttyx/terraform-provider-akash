@@ -34,6 +34,14 @@ type mockAPI struct {
 
 func newMockAPI(t *testing.T, routes map[string]http.HandlerFunc) (*deploymentResource, *mockAPI) {
 	t.Helper()
+	client, m := mockClient(t, routes)
+	return &deploymentResource{client: client}, m
+}
+
+// mockClient builds a client pointed at the mock server, for the data sources
+// that have no resource to hang off.
+func mockClient(t *testing.T, routes map[string]http.HandlerFunc) (*akash.Client, *mockAPI) {
+	t.Helper()
 	m := &mockAPI{t: t, routes: routes, hits: map[string]*atomic.Int64{}}
 	for key := range routes {
 		m.hits[key] = &atomic.Int64{}
@@ -42,8 +50,7 @@ func newMockAPI(t *testing.T, routes map[string]http.HandlerFunc) (*deploymentRe
 	srv := httptest.NewServer(m)
 	t.Cleanup(srv.Close)
 
-	client := akash.New(srv.URL, "test-key", "test-ua", 5*time.Second)
-	return &deploymentResource{client: client}, m
+	return akash.New(srv.URL, "test-key", "test-ua", 5*time.Second), m
 }
 
 func (m *mockAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {

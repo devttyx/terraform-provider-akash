@@ -1,0 +1,43 @@
+name: Release
+
+# Only a version tag cuts a release. A release is irreversible once the
+# registry has indexed it, so nothing else is allowed to trigger this.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  # goreleaser creates the GitHub release and uploads the artifacts to it.
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # goreleaser derives the changelog range and the version from tags,
+          # so a shallow clone gives it the wrong answer.
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - name: Import the signing key
+        uses: crazy-max/ghaction-import-gpg@v7.0.0
+        id: import_gpg
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.PASSPHRASE }}
+
+      - uses: goreleaser/goreleaser-action@v7.2.3
+        with:
+          version: '~> v2'
+          args: release --clean
+        env:
+          # The fingerprint picks the key .goreleaser.yml signs with; the
+          # passphrase is fed to gpg by the agent the import step started.
+          GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

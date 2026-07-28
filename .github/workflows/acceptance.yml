@@ -1,0 +1,36 @@
+name: Paid acceptance tests
+
+# Manual only, and deliberately so. This suite creates real deployments on the
+# Akash network and settles real AKT. There is no automatic trigger — not on
+# push, not on a schedule — because an unattended run bills the account.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    # A wedged bid poll must not hold a paid deployment open for six hours.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - uses: hashicorp/setup-terraform@v4.0.1
+        with:
+          terraform_wrapper: false
+
+      - name: Run the paid acceptance suite
+        env:
+          TF_ACC: '1'
+          # Second switch. TF_ACC alone is set by every provider acceptance run
+          # in existence and must never be enough to spend money here.
+          AKASH_ACC_RUN_PAID_TESTS: '1'
+          AKASH_CONSOLE_API_KEY: ${{ secrets.AKASH_CONSOLE_API_KEY }}
+        # -count=1 defeats the test cache: a cached pass would report success
+        # without ever proving the live API still behaves.
+        run: go test ./internal/provider/ -run TestAcc -v -timeout 25m -count=1

@@ -33,3 +33,6 @@ go.work.sum
 _docs
 # Built provider binary
 terraform-provider-akash
+
+# goreleaser build output
+dist/

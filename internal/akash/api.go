@@ -186,8 +186,10 @@ type Service struct {
 type DeploymentList struct {
 	// ponytail: elements are assumed to match GET /v1/deployments/{dseq}. The
 	// recorded page is empty — the probe listed after closing its only
-	// deployment — so the element shape is unverified. Re-record a non-empty
-	// page and tighten this the first time the list is consumed for real.
+	// deployment — so the element shape is still unverified, and akash_deployments
+	// (Task 10) now consumes it on that assumption: a different element shape
+	// decodes to zero-valued entries rather than an error. Upgrade path: record a
+	// non-empty page against a live account and tighten this.
 	Deployments []DeploymentStatus `json:"deployments"`
 	Pagination  Pagination         `json:"pagination"`
 }
