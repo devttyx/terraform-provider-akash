@@ -16,8 +16,6 @@ func bid(provider, amount string) akash.Bid {
 }
 
 func TestSelectBidFiltersByProviderAddress(t *testing.T) {
-	// The requested provider is also the more expensive one, so a passing
-	// result cannot be the price sort doing the work.
 	bids := []akash.Bid{bid("akash1aaa", "1.000000000000000000"), bid("akash1bbb", "0.500000000000000000")}
 
 	got, err := SelectBid("123", bids, "akash1aaa", "")
@@ -35,7 +33,6 @@ func TestSelectBidFiltersByMaxBidPrice(t *testing.T) {
 		bid("akash1bbb", "1.500000000000000000"),
 	}
 
-	// 1.5 is at the ceiling, so it must be kept; 2.0 is over it.
 	got, err := SelectBid("123", bids[1:], "", "1.5uact")
 	if err != nil {
 		t.Fatalf("SelectBid at ceiling: %v", err)
@@ -57,14 +54,14 @@ func TestSelectBidNoMatchDiagnostic(t *testing.T) {
 		t.Fatal("want no-match error, got nil")
 	}
 	want := []string{
-		"1785046161516", // dseq
-		"3 bid",         // bids seen
-		"akash1zzz",     // active provider_address filter
-		"0.1uact",       // active max_bid_price filter
-		"placement",     // checklist: SDL placement constraints
-		"max_bid_price", // checklist: price too low
-		"offline",       // checklist: provider offline
-		"credentials",   // checklist: invalid image credentials
+		"1785046161516",
+		"3 bid",
+		"akash1zzz",
+		"0.1uact",
+		"placement",
+		"max_bid_price",
+		"offline",
+		"credentials",
 	}
 	for _, w := range want {
 		if !strings.Contains(err.Error(), w) {
@@ -74,8 +71,6 @@ func TestSelectBidNoMatchDiagnostic(t *testing.T) {
 }
 
 func TestSelectBidRejectsDenomMismatch(t *testing.T) {
-	// Bids settle in uact; the design doc's "uakt" example is a different
-	// denomination and must never be silently converted or silently skipped.
 	_, err := SelectBid("123", []akash.Bid{bid("akash1aaa", "0.4")}, "", "10000uakt")
 	if err == nil {
 		t.Fatal("want denom mismatch error, got nil")
@@ -104,8 +99,6 @@ func TestSelectBidTakesCheapest(t *testing.T) {
 }
 
 func TestSelectBidTieBreaksOnProviderAddress(t *testing.T) {
-	// Equal prices written differently, so the tie-break is reached only if the
-	// comparison is on value rather than on the amount string.
 	bids := []akash.Bid{
 		bid("akash1ccc", "0.500000000000000000"),
 		bid("akash1aaa", "0.5"),

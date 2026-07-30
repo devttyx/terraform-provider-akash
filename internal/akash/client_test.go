@@ -221,7 +221,6 @@ func TestBackoffDelayGrowsAndJitters(t *testing.T) {
 }
 
 func TestNetworkTimeoutIsRetried(t *testing.T) {
-	// Handlers outlive the client's timeout, so the counter is shared.
 	var calls atomic.Int64
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
@@ -241,7 +240,6 @@ func TestNetworkTimeoutIsRetried(t *testing.T) {
 	}
 }
 
-// countingTransport records how many requests actually reached the wire.
 type countingTransport struct {
 	calls int
 	inner http.RoundTripper
@@ -337,7 +335,6 @@ func TestAPIKeyIsRedactedFromErrors(t *testing.T) {
 	})
 
 	t.Run("embedded in a misconfigured endpoint", func(t *testing.T) {
-		// Port 1 refuses instantly; the resulting *url.Error renders the URL.
 		c := New("http://127.0.0.1:1/?token="+key, key, "ua", time.Second)
 		c.backoff = time.Millisecond
 

@@ -29,10 +29,6 @@ func (d *deploymentDataSource) Metadata(_ context.Context, req datasource.Metada
 	resp.TypeName = req.ProviderTypeName + "_deployment"
 }
 
-// deploymentAttributes is the read-only surface of a deployment: the resource's
-// computed fields, minus sdl and deposit, which the ordinary read never
-// refreshes. dseq is supplied by the caller because it is a required input on
-// the single lookup and part of the payload in the list.
 func deploymentAttributes(dseq schema.Attribute) map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"dseq": dseq,
@@ -86,7 +82,6 @@ func (d *deploymentDataSource) Schema(_ context.Context, _ datasource.SchemaRequ
 	}
 }
 
-// deploymentDataModel mirrors deploymentAttributes.
 type deploymentDataModel struct {
 	Dseq             types.String `tfsdk:"dseq"`
 	SelectedProvider types.String `tfsdk:"selected_provider"`
@@ -100,9 +95,6 @@ type deploymentDataModel struct {
 	Endpoints        types.List   `tfsdk:"endpoints"`
 }
 
-// refresh borrows the resource's own mapping rather than repeating it, so a
-// data source and a managed resource can never disagree about what a status
-// payload means.
 func (m *deploymentDataModel) refresh(ctx context.Context, dseq string, s *akash.DeploymentStatus) diag.Diagnostics {
 	var full deploymentModel
 	diags := full.refresh(ctx, dseq, s)
@@ -126,8 +118,6 @@ func (d *deploymentDataSource) Configure(_ context.Context, req datasource.Confi
 	d.client = dataSourceClient(req, &resp.Diagnostics)
 }
 
-// dataSourceClient unwraps the client the provider block built. Configure is
-// called with no data during validate, which is not an error.
 func dataSourceClient(req datasource.ConfigureRequest, diags *diag.Diagnostics) *akash.Client {
 	if req.ProviderData == nil {
 		return nil

@@ -13,9 +13,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
-// --- Task 10: data sources ------------------------------------------------
-
-// dataSchema renders a data source's schema and checks the framework accepts it.
 func dataSchema(t *testing.T, d fwdatasource.DataSource) dsschema.Schema {
 	t.Helper()
 	resp := &fwdatasource.SchemaResponse{}
@@ -29,8 +26,6 @@ func dataSchema(t *testing.T, d fwdatasource.DataSource) dsschema.Schema {
 	return resp.Schema
 }
 
-// readData drives a data source's Read with a model as its configuration and
-// returns whatever it wrote back.
 func readData(t *testing.T, d fwdatasource.DataSource, config any, into any) fwdatasource.ReadResponse {
 	t.Helper()
 	s := dataSchema(t, d)
@@ -80,8 +75,6 @@ func TestDeploymentDataSourceRead(t *testing.T) {
 	}
 }
 
-// listBody renders a page of GET /v1/deployments. Its elements carry the same
-// shape as a single GET, which is what the client decodes.
 func listBody(dseqs ...string) string {
 	elements := make([]string, len(dseqs))
 	for i, dseq := range dseqs {
@@ -92,8 +85,6 @@ func listBody(dseqs ...string) string {
 		`],"pagination":{"total":` + itoa(len(dseqs)) + `,"skip":10,"limit":2,"hasMore":false}}}`
 }
 
-// TestDeploymentsDataSourceList proves the page is decoded element by element
-// and that skip/limit are honoured server-side rather than sliced locally.
 func TestDeploymentsDataSourceList(t *testing.T) {
 	var query string
 	client, _ := mockClient(t, map[string]http.HandlerFunc{
@@ -128,8 +119,6 @@ func TestDeploymentsDataSourceList(t *testing.T) {
 	}
 }
 
-// TestProviderExposesDataSources proves the data sources are actually reachable
-// from a configuration, not merely implemented.
 func TestProviderExposesDataSources(t *testing.T) {
 	var got []string
 	for _, factory := range New("test")().(*akashProvider).DataSources(testCtx) {

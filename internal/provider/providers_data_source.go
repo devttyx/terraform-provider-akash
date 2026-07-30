@@ -99,11 +99,8 @@ type providerElement struct {
 	Attributes types.Map    `tfsdk:"attributes"`
 }
 
-// regionAttribute is the attribute key SDL placement matches on.
 const regionAttribute = "region"
 
-// nullableString keeps an absent API string as null rather than as an empty
-// string, so "not advertised" and "advertised as empty" stay distinguishable.
 func nullableString(v string) types.String {
 	if v == "" {
 		return types.StringNull()
@@ -128,7 +125,6 @@ func (d *providersDataSource) Read(ctx context.Context, req datasource.ReadReque
 		return
 	}
 
-	// Data source schemas have no Default, so online-only is applied here.
 	onlineOnly := config.Online.IsNull() || config.Online.ValueBool()
 
 	config.Providers = []providerElement{}
@@ -139,8 +135,6 @@ func (d *providersDataSource) Read(ctx context.Context, req datasource.ReadReque
 		if !config.Address.IsNull() && p.Owner != config.Address.ValueString() {
 			continue
 		}
-		// A provider advertising no region fails this exactly like a mismatch:
-		// a heuristic that silently mislabels a provider is worse than a null.
 		if !config.Region.IsNull() && p.Attributes[regionAttribute] != config.Region.ValueString() {
 			continue
 		}
@@ -169,8 +163,6 @@ func (d *providersDataSource) Read(ctx context.Context, req datasource.ReadReque
 	resp.Diagnostics.Append(resp.State.Set(ctx, &config)...)
 }
 
-// describeFilters renders the active filters for the no-match warning, so the
-// user can see what was actually applied rather than what they think they set.
 func describeFilters(config providersDataModel) string {
 	active := []string{fmt.Sprintf("online=%t", config.Online.IsNull() || config.Online.ValueBool())}
 	if !config.Address.IsNull() {

@@ -16,13 +16,8 @@ import (
 	"github.com/devttyx/terraform-provider-akash/internal/akash"
 )
 
-// paidTestsEnvVar is the second switch on the acceptance suite. TF_ACC is set
-// by every provider acceptance run in existence, so it cannot be the only thing
-// standing between `go test ./...` and a real charge.
 const paidTestsEnvVar = "AKASH_ACC_RUN_PAID_TESTS"
 
-// errPaidTestsDisabled means the caller never asked to spend money. It is a
-// skip, not a failure — unlike every other reason the suite cannot run.
 var errPaidTestsDisabled = errors.New("paid acceptance tests are not enabled")
 
 func paidAcceptanceReady() error {
@@ -46,13 +41,8 @@ func requirePaidAcceptance(t *testing.T) {
 	}
 }
 
-// accDeposit is deliberately the smallest deposit the probe proved works. It is
-// refunded when the lease closes; the run's real cost is the few uact of lease
-// settlement in between.
 const accDeposit = 5
 
-// accConfig deploys a tiny public image with no persistent storage, so the
-// lease is as cheap and as fast to schedule as the network allows.
 const accConfig = `
 provider "akash" {}
 
@@ -98,14 +88,9 @@ resource "akash_deployment" "acc" {
 }
 `
 
-// TestAccDeploymentLifecycle is the gated end-to-end run: create, lease, read
-// back, then destroy, against the real Console API. It is the only test in this
-// repository that costs money, and it never runs without both switches.
 func TestAccDeploymentLifecycle(t *testing.T) {
 	requirePaidAcceptance(t)
 
-	// dseq is captured as soon as the deployment exists so the sweeper has
-	// something to close even when a later step blows up.
 	var dseq string
 	t.Cleanup(func() { sweep(t, &dseq) })
 
@@ -127,14 +112,12 @@ func TestAccDeploymentLifecycle(t *testing.T) {
 			{
 				ResourceName:      "akash_deployment.acc",
 				ImportState:       true,
-				ImportStateVerify: false, // sdl is unrecoverable from the API by design
+				ImportStateVerify: false,
 			},
 		},
 	})
 }
 
-// capture records an attribute into out so the sweeper and the failure report
-// can name the deployment.
 func capture(name, attribute string, out *string) resource.TestCheckFunc {
 	return func(state *terraform.State) error {
 		rs, ok := state.RootModule().Resources[name]
@@ -146,17 +129,11 @@ func capture(name, attribute string, out *string) resource.TestCheckFunc {
 	}
 }
 
-// sweep closes anything the run created. Terraform's own destroy already tries,
-// so this is the second attempt for the case that matters: a run that died
-// before destroy, leaving a deployment billing. DeleteDeployment is idempotent,
-// so closing an already-closed deployment is a no-op.
 func sweep(t *testing.T, dseq *string) {
 	if *dseq == "" {
 		return
 	}
 	if t.Failed() {
-		// Printed unconditionally on failure: if the sweep also fails, this is
-		// the only place the user learns what to close by hand.
 		t.Logf("acceptance run failed with deployment %s — verify it is closed at https://console.akash.network", *dseq)
 	}
 

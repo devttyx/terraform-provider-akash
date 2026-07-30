@@ -20,8 +20,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-// --- Task 9: Import -------------------------------------------------------
-
 func TestImportPopulatesComputedFields(t *testing.T) {
 	r, _ := newMockAPI(t, map[string]http.HandlerFunc{
 		"GET /v1/deployments": json(http.StatusOK, statusBody("active", 1, 1)),
@@ -49,11 +47,6 @@ func TestImportPopulatesComputedFields(t *testing.T) {
 	}
 }
 
-// TestImportDerivesDeposit covers PROBE-FINDINGS §5.5: deposit is the one
-// configured value the API can return, summed from the append-only deposits[]
-// record. Without it the first post-import plan compares a config value against
-// a null prior — which is exactly the case RequiresReplaceIf must not fire on,
-// but leaving it null also means the value never round-trips.
 func TestImportDerivesDeposit(t *testing.T) {
 	r, _ := newMockAPI(t, map[string]http.HandlerFunc{
 		"GET /v1/deployments": json(http.StatusOK, statusBody("active", 1, 1)),
@@ -65,16 +58,11 @@ func TestImportDerivesDeposit(t *testing.T) {
 	if resp.Diagnostics.HasError() {
 		t.Fatalf("ImportState: %v", resp.Diagnostics)
 	}
-	// The fixture escrow holds 5000000 uact, and 1 ACT = 1e6 uact.
 	if got := readModel(t, resp.State).Deposit.ValueFloat64(); got != 5 {
 		t.Errorf("deposit = %v, want 5 derived from escrow deposits[]", got)
 	}
 }
 
-// TestImportPopulatesPollingDefaults guards the destroy path. Delete reads
-// poll_interval from state, not from config, so an import that leaves it null
-// makes `terraform destroy` fail on a deployment that was never applied first —
-// leaving a live paid deployment with no way to close it from Terraform.
 func TestImportPopulatesPollingDefaults(t *testing.T) {
 	r, _ := newMockAPI(t, map[string]http.HandlerFunc{
 		"GET /v1/deployments": json(http.StatusOK, statusBody("active", 1, 1)),
@@ -98,8 +86,6 @@ func TestImportPopulatesPollingDefaults(t *testing.T) {
 	}
 }
 
-// planDeposit runs deposit's plan modifiers over a prior state and a plan, and
-// reports whether they demanded a replacement.
 func planDeposit(t *testing.T, prior, planned types.Float64) bool {
 	t.Helper()
 
@@ -127,11 +113,6 @@ func planDeposit(t *testing.T, prior, planned types.Float64) bool {
 	return resp.RequiresReplace
 }
 
-// TestDepositRequiresReplaceOnlyWhenPriorIsKnown covers the 2026-07-26 decision
-// and its safety guard together. There is no top-up endpoint, so an edited
-// deposit can only be honoured by replacing the deployment — but a null prior
-// (an import that could not derive one) must be adopted from config silently,
-// or the first post-import apply destroys a live paid deployment.
 func TestDepositRequiresReplaceOnlyWhenPriorIsKnown(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
@@ -150,14 +131,10 @@ func TestDepositRequiresReplaceOnlyWhenPriorIsKnown(t *testing.T) {
 	}
 }
 
-// statusWithEscrow renders a deployment whose escrow holds a given uact total,
-// so a Console top-up can be simulated between two plans.
 func statusWithEscrow(uact string) string {
 	return strings.Replace(statusBody("active", 1, 1), "5000000.000000000000000000", uact, 1)
 }
 
-// importConfig points the provider at a mock API and declares the deployment
-// exactly as a user would after adopting it.
 func importConfig(endpoint string) string {
 	return `
 provider "akash" {
@@ -171,15 +148,6 @@ resource "akash_deployment" "test" {
 `
 }
 
-// TestImportThenPlanDoesNotReplace is the single most important test in the
-// suite: getting it wrong destroys a live paid deployment on the first apply
-// after an import. It drives a real `terraform import` followed by a real plan
-// and asserts the planned action is an in-place update, never a replacement.
-//
-// The second plan simulates a Console top-up doubling the escrow. deposit is
-// derived on the import path only and never refreshed, so the observed change
-// must not reach state and must not present RequiresReplaceIf with a
-// known-and-differing prior.
 func TestImportThenPlanDoesNotReplace(t *testing.T) {
 	t.Setenv("AKASH_CONSOLE_API_KEY", "import-test-never-used")
 
@@ -192,7 +160,6 @@ func TestImportThenPlanDoesNotReplace(t *testing.T) {
 			t.Errorf("unexpected request: %s %s", r.Method, r.URL.Path)
 			w.WriteHeader(http.StatusNotImplemented)
 		case r.Method == http.MethodDelete:
-			// The test framework destroys what it imported once the steps end.
 			closed.Store(true)
 			w.Write([]byte(`{"data":{"success":true}}`))
 		case closed.Load():
@@ -233,16 +200,10 @@ func TestImportThenPlanDoesNotReplace(t *testing.T) {
 				},
 			},
 			{
-				// sdl is unrecoverable from the API, so the first apply after an
-				// import always carries it in — as an in-place update, never a
-				// replacement.
 				Config:           importConfig(srv.URL),
 				ConfigPlanChecks: expectAction(plancheck.ResourceActionUpdate),
 			},
 			{
-				// A Console top-up doubles the escrow. deposit is derived on the
-				// import path only, so the refresh must not observe it and the
-				// plan must stay a no-op.
 				PreConfig:        func() { escrow = "10000000.000000000000000000" },
 				Config:           importConfig(srv.URL),
 				ConfigPlanChecks: expectAction(plancheck.ResourceActionNoop),

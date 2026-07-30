@@ -12,11 +12,6 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// The Terraform Registry parses the OS and architecture straight out of the
-// archive filename and refuses a release whose names it cannot parse. That
-// failure surfaces only after a tag is pushed and published, so these tests
-// render the release templates here instead, where a mistake costs nothing.
-
 type extraFile struct {
 	Glob         string `yaml:"glob"`
 	NameTemplate string `yaml:"name_template"`
@@ -50,8 +45,6 @@ func loadGoreleaser(t *testing.T) goreleaserConfig {
 	return cfg
 }
 
-// render expands a goreleaser name template with the fields goreleaser would
-// supply for a v0.1.0 linux/amd64 build.
 func render(t *testing.T, tmpl string) string {
 	t.Helper()
 	parsed, err := template.New("name").Parse(tmpl)
@@ -79,7 +72,6 @@ func TestArchiveNameIsRegistryConventional(t *testing.T) {
 	}
 	archive := cfg.Archives[0]
 
-	// The registry serves zips and nothing else.
 	if len(archive.Formats) != 1 || archive.Formats[0] != "zip" {
 		t.Errorf("archive formats = %v, want [zip]", archive.Formats)
 	}
@@ -90,11 +82,6 @@ func TestArchiveNameIsRegistryConventional(t *testing.T) {
 	}
 }
 
-// TestChecksumsAreNamedAndSigned covers the other half of what the registry
-// downloads: it fetches SHA256SUMS by an exact name, verifies the detached
-// signature against the registered GPG key, and looks up the manifest's digest
-// inside that same file. Any one of the three missing means the version is
-// published but uninstallable.
 func TestChecksumsAreNamedAndSigned(t *testing.T) {
 	cfg := loadGoreleaser(t)
 
@@ -106,8 +93,6 @@ func TestChecksumsAreNamedAndSigned(t *testing.T) {
 		t.Errorf("checksum algorithm = %q, want sha256", cfg.Checksum.Algorithm)
 	}
 
-	// The manifest declares the protocol version. It is checksummed alongside
-	// the archives, so it has to be in the checksum step's extra_files.
 	const wantManifest = "terraform-provider-akash_0.1.0_manifest.json"
 	found := false
 	for _, f := range cfg.Checksum.ExtraFiles {
@@ -124,15 +109,11 @@ func TestChecksumsAreNamedAndSigned(t *testing.T) {
 	}
 }
 
-// pushTrigger is the `on.push` block of a GitHub workflow.
 type pushTrigger struct {
 	Tags     []string `yaml:"tags"`
 	Branches []string `yaml:"branches"`
 }
 
-// loadTriggers returns a workflow's push trigger and the names of every event
-// that can start it. The names need their own pass: a bare `workflow_dispatch:`
-// carries no value for a typed field to bind to, so it would read as absent.
 func loadTriggers(t *testing.T, path string) (pushTrigger, []string) {
 	t.Helper()
 	raw, err := os.ReadFile(path)
@@ -159,9 +140,6 @@ func loadTriggers(t *testing.T, path string) (pushTrigger, []string) {
 	return typed.On.Push, slices.Sorted(maps.Keys(events.On))
 }
 
-// TestReleaseWorkflowFiresOnVersionTagsOnly pins the release trigger. Firing on
-// a branch push instead would try to cut a release from every commit on main,
-// and a published release cannot be withdrawn from the registry.
 func TestReleaseWorkflowFiresOnVersionTagsOnly(t *testing.T) {
 	push, events := loadTriggers(t, ".github/workflows/release.yml")
 
@@ -176,10 +154,6 @@ func TestReleaseWorkflowFiresOnVersionTagsOnly(t *testing.T) {
 	}
 }
 
-// TestAcceptanceWorkflowIsManualOnly is the CI-side half of the paid-test gate.
-// The suite creates real deployments against real credits, so a push, schedule,
-// or pull_request trigger here would bill the account on every commit — and on
-// every commit from a fork. A human pressing the button is the only way in.
 func TestAcceptanceWorkflowIsManualOnly(t *testing.T) {
 	_, events := loadTriggers(t, ".github/workflows/acceptance.yml")
 
@@ -188,13 +162,8 @@ func TestAcceptanceWorkflowIsManualOnly(t *testing.T) {
 	}
 }
 
-// secretRef finds every ${{ secrets.NAME }} reference in a workflow.
 var secretRef = regexp.MustCompile(`secrets\.([A-Z0-9_]+)`)
 
-// TestReleasingDocNamesEverySecret keeps the publication handoff honest. The
-// user adds these secrets by hand from RELEASING.md, and a secret the doc
-// forgets to mention is only discovered when the v0.1.0 tag fails to sign —
-// after the tag is pushed, which is the one step that cannot be taken back.
 func TestReleasingDocNamesEverySecret(t *testing.T) {
 	doc, err := os.ReadFile("RELEASING.md")
 	if err != nil {
@@ -208,13 +177,9 @@ func TestReleasingDocNamesEverySecret(t *testing.T) {
 		}
 		for _, m := range secretRef.FindAllStringSubmatch(string(raw), -1) {
 			name := m[1]
-			// GITHUB_TOKEN is minted by Actions; there is nothing to add.
 			if name == "GITHUB_TOKEN" {
 				continue
 			}
-			// Whole-token match. A substring test would accept a doc that
-			// says GPG_PASSPHRASE for a workflow that reads PASSPHRASE —
-			// which is exactly the typo that leaves a release unsigned.
 			named := regexp.MustCompile(`\b` + name + `\b`).Match(doc)
 			if !named {
 				t.Errorf("%s reads secret %s, but RELEASING.md never tells the user to add it under that exact name", wf, name)

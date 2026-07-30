@@ -10,7 +10,6 @@ import (
 	"github.com/devttyx/terraform-provider-akash/internal/provider"
 )
 
-// version is set by goreleaser at build time (Task 13).
 var version = "dev"
 
 func main() {

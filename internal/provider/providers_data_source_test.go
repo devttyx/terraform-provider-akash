@@ -8,11 +8,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-// --- Task 11: akash_providers ---------------------------------------------
-
-// providersBody is a bare array, the one endpoint with no data envelope. It
-// carries an offline provider and a region-less one so every filter has
-// something to exclude.
 const providersBody = `[
   {"owner":"akash1west","hostUri":"https://west.example.com","isOnline":true,"isAudited":true,"ipCountry":"US",
    "attributes":[{"key":"region","value":"us-west","auditedBy":[]},{"key":"tier","value":"community"}]},
@@ -24,8 +19,6 @@ const providersBody = `[
    "attributes":[{"key":"region","value":"us-west"}]}
 ]`
 
-// readProviders runs the data source against the canned list with the given
-// filters and returns the addresses it kept, in order.
 func readProviders(t *testing.T, config providersDataModel) ([]string, providersDataModel) {
 	t.Helper()
 	client, _ := mockClient(t, map[string]http.HandlerFunc{
@@ -45,8 +38,6 @@ func readProviders(t *testing.T, config providersDataModel) ([]string, providers
 func TestProvidersDataSourceUnfiltered(t *testing.T) {
 	addresses, got := readProviders(t, providersDataModel{})
 
-	// PROBE-FINDINGS §6: only 3% of providers are online, so the default is
-	// online-only — an unfiltered providers[0] would otherwise pick a dead one.
 	want := []string{"akash1west", "akash1east", "akash1noregion"}
 	if len(addresses) != len(want) {
 		t.Fatalf("addresses = %v, want %v", addresses, want)
@@ -72,7 +63,6 @@ func TestProvidersDataSourceUnfiltered(t *testing.T) {
 		t.Error("online = false, want true")
 	}
 
-	// attributes is the verbatim escape hatch for everything not modelled.
 	var attributes map[string]string
 	if diags := first.Attributes.ElementsAs(testCtx, &attributes, false); diags.HasError() {
 		t.Fatalf("attributes: %v", diags)
@@ -81,7 +71,6 @@ func TestProvidersDataSourceUnfiltered(t *testing.T) {
 		t.Errorf("attributes = %v, want the verbatim key/value pairs", attributes)
 	}
 
-	// A region-less provider is only excluded when the region filter is set.
 	if got.Providers[2].Region.ValueString() != "" || !got.Providers[2].Region.IsNull() {
 		t.Errorf("region = %v, want null for a provider that advertises none", got.Providers[2].Region)
 	}
@@ -98,10 +87,6 @@ func TestProvidersDataSourceAddressFilter(t *testing.T) {
 	}
 }
 
-// TestProvidersDataSourceRegionFilter matches exactly against the advertised
-// region attribute — no canonicalisation, no candidate-key search. A provider
-// that advertises no region is excluded rather than guessed at, and the offline
-// us-west provider stays excluded because the online default still applies.
 func TestProvidersDataSourceRegionFilter(t *testing.T) {
 	addresses, _ := readProviders(t, providersDataModel{Region: types.StringValue("us-west")})
 
@@ -110,9 +95,6 @@ func TestProvidersDataSourceRegionFilter(t *testing.T) {
 	}
 }
 
-// TestProvidersDataSourceEmptyWarns keeps count/for_each over the result
-// working: a filter matching nothing is a legitimate outcome of provider-
-// advertised metadata, so it warns and returns an empty list.
 func TestProvidersDataSourceEmptyWarns(t *testing.T) {
 	client, _ := mockClient(t, map[string]http.HandlerFunc{
 		"GET /v1/providers": json(http.StatusOK, providersBody),
@@ -136,8 +118,6 @@ func TestProvidersDataSourceEmptyWarns(t *testing.T) {
 	}
 }
 
-// TestProvidersDataSourceOnlineOptOut is the escape from the online-only
-// default, for callers who want the full network rather than a usable one.
 func TestProvidersDataSourceOnlineOptOut(t *testing.T) {
 	addresses, _ := readProviders(t, providersDataModel{Online: types.BoolValue(false)})
 

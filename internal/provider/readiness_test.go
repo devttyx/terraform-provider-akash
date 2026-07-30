@@ -14,8 +14,6 @@ func status(services map[string]akash.Service) *akash.DeploymentStatus {
 }
 
 func TestEvaluateReadinessWorkerWithoutEndpoint(t *testing.T) {
-	// A service with no `global: true` expose reports no URIs. It must still
-	// reach ready, or every queue worker hangs until bid_timeout.
 	got := EvaluateReadiness(status(map[string]akash.Service{
 		"worker": {Name: "worker", Total: 1, ReadyReplicas: 1},
 	}))
@@ -29,9 +27,6 @@ func TestEvaluateReadinessWorkerWithoutEndpoint(t *testing.T) {
 }
 
 func TestEvaluateReadinessNothingReportedIsNotReady(t *testing.T) {
-	// Right after the lease is created the provider has not reported any
-	// service yet. "every reported service is ready" is vacuously true there,
-	// which would end the readiness poll before anything had started.
 	for name, s := range map[string]*akash.DeploymentStatus{
 		"no leases":        {},
 		"lease no status":  {Leases: []akash.Lease{{State: "active"}}},
@@ -44,9 +39,6 @@ func TestEvaluateReadinessNothingReportedIsNotReady(t *testing.T) {
 }
 
 func TestEvaluateReadinessNamesShortServices(t *testing.T) {
-	// "web" is fully ready and has an endpoint; the other two are short. The
-	// names must come back sorted — the API keys services in a map, so an
-	// unsorted answer would reorder between polls.
 	got := EvaluateReadiness(status(map[string]akash.Service{
 		"web":    {Name: "web", Total: 1, ReadyReplicas: 1, URIs: []string{"a.example.com"}},
 		"queue":  {Name: "queue", Total: 3, ReadyReplicas: 1},

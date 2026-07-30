@@ -11,16 +11,11 @@ import (
 	"github.com/devttyx/terraform-provider-akash/internal/akash"
 )
 
-// priced pairs a bid with its parsed price so the sort never re-parses and
-// never has to swallow a parse error mid-comparison.
 type priced struct {
 	bid   akash.Bid
 	price *big.Rat
 }
 
-// parsePrice splits a denominated literal such as "1.5uact" into its exact
-// amount and its denom. The denom is compared literally against the bid's own
-// denom — the provider never converts between denominations.
 func parsePrice(s string) (*big.Rat, string, error) {
 	split := strings.IndexFunc(s, func(r rune) bool { return !unicode.IsDigit(r) && r != '.' })
 	if split <= 0 {
@@ -33,9 +28,6 @@ func parsePrice(s string) (*big.Rat, string, error) {
 	return amount, s[split:], nil
 }
 
-// noMatchError explains why nothing was selectable. Everything needed to act on
-// it is in the message, because the deployment already exists and is billing by
-// the time a user reads this.
 func noMatchError(dseq string, seen int, providerAddress, maxBidPrice string) error {
 	filters := "none"
 	if providerAddress != "" || maxBidPrice != "" {
@@ -58,8 +50,6 @@ Check:
 		dseq, seen, filters)
 }
 
-// SelectBid picks the bid the deployment should lease. dseq is carried for the
-// diagnostic only — an empty bid list has no ID to read it from.
 func SelectBid(dseq string, bids []akash.Bid, providerAddress, maxBidPrice string) (akash.Bid, error) {
 	var ceiling *big.Rat
 	var ceilingDenom string
@@ -80,9 +70,6 @@ func SelectBid(dseq string, bids []akash.Bid, providerAddress, maxBidPrice strin
 			return akash.Bid{}, err
 		}
 		if ceiling != nil {
-			// A mismatch is fatal, never a silent conversion and never a
-			// silent skip: quietly dropping every bid would read as "no
-			// capacity available" when the real fault is the configured unit.
 			if b.Price.Denom != ceilingDenom {
 				return akash.Bid{}, fmt.Errorf(
 					"max_bid_price is denominated in %q but provider %s bid in %q; "+

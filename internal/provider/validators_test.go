@@ -32,8 +32,6 @@ services:
 		{"valid sdl", valid, false},
 		{"empty", "", true},
 		{"whitespace only", "  \n\t", true},
-		// YAML is all the provider checks: the API's own rejection message is
-		// more accurate than any structural model kept here would be.
 		{"unparseable", "version: \"2.0\"\n\tservices: [oops", true},
 		{"valid yaml that is not sdl", "just: a mapping", false},
 	} {
@@ -50,12 +48,9 @@ func TestEndpointValidator(t *testing.T) {
 		wantErr bool
 	}{
 		{"https://console-api.akash.network", false},
-		// Loopback over plain HTTP is the exemption that lets tests and local
-		// mocks point the provider at an httptest server.
 		{"http://127.0.0.1:8080", false},
 		{"http://localhost:8080", false},
 		{"http://[::1]:8080", false},
-		// The API key is sent on every request; plaintext to a remote host leaks it.
 		{"http://console-api.akash.network", true},
 		{"https://", true},
 		{"console-api.akash.network", true},
@@ -66,7 +61,6 @@ func TestEndpointValidator(t *testing.T) {
 		}
 	}
 
-	// Unknown and null are somebody else's problem: Required/Optional decide that.
 	for _, s := range []types.String{types.StringNull(), types.StringUnknown()} {
 		if validateString(endpointValidator{}, s).Diagnostics.HasError() {
 			t.Errorf("%v: want no error", s)

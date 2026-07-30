@@ -7,18 +7,8 @@ import (
 	"testing"
 )
 
-// --- Task 12: documented sharp edges --------------------------------------
-
-// docsDir is the generated documentation tree, relative to this package.
 const docsDir = "../../docs"
 
-// TestDocsCoverSharpEdges pins the topics a user cannot safely operate this
-// provider without. Regenerating the docs is not enough on its own: every one
-// of these is a place where the provider deliberately does less than a user
-// would assume, and an undocumented one costs them money or a live deployment.
-//
-// The markers are phrases, not exact prose, so the wording can be improved
-// without the test becoming a transcription exercise.
 func TestDocsCoverSharpEdges(t *testing.T) {
 	for _, tc := range []struct {
 		topic  string

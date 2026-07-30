@@ -14,8 +14,6 @@ import (
 	"github.com/devttyx/terraform-provider-akash/internal/akash"
 )
 
-// configure runs the provider's Configure with the given attributes set and
-// every other attribute null, and returns the client it produced.
 func configure(t *testing.T, attrs map[string]tftypes.Value) (*akash.Client, diag.Diagnostics) {
 	t.Helper()
 	ctx := context.Background()
@@ -61,7 +59,6 @@ func TestConfigureAPIKeyFromEnv(t *testing.T) {
 		t.Errorf("APIKey = %q, want env-key", client.APIKey)
 	}
 
-	// An explicit config value wins over the environment.
 	client, diags = configure(t, map[string]tftypes.Value{
 		"api_key": tftypes.NewValue(tftypes.String, "config-key"),
 	})

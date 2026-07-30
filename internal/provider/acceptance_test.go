@@ -6,12 +6,6 @@ import (
 	"testing"
 )
 
-// --- Task 13: the gate on the paid acceptance suite -----------------------
-
-// TestPaidAcceptanceGate is the test that keeps `go test ./...` free. The
-// acceptance suite creates real deployments against real credits, so the gate
-// needs two switches: TF_ACC alone is set by every provider acceptance run and
-// must never be enough on its own to spend money here.
 func TestPaidAcceptanceGate(t *testing.T) {
 	for _, tc := range []struct {
 		name         string
@@ -36,9 +30,6 @@ func TestPaidAcceptanceGate(t *testing.T) {
 	}
 }
 
-// gateLetsThrough runs the guard in a subtest and reports whether anything
-// after it executed. A skip aborts the subtest's goroutine, so the flag is only
-// ever cleared when the gate opened.
 func gateLetsThrough(t *testing.T) bool {
 	t.Helper()
 	executed := false
@@ -49,9 +40,6 @@ func gateLetsThrough(t *testing.T) bool {
 	return executed
 }
 
-// TestPaidAcceptanceGateNeedsAPIKey covers the other half: the switches are on,
-// so the caller means to spend, and a missing key must fail loudly rather than
-// skip. A silent skip there reads as "the suite passed".
 func TestPaidAcceptanceGateNeedsAPIKey(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 	t.Setenv(paidTestsEnvVar, "1")

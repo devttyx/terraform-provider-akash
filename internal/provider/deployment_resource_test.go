@@ -50,8 +50,6 @@ func TestDeploymentResourceSchemaShape(t *testing.T) {
 	slices.Sort(optional)
 	slices.Sort(computed)
 
-	// GRILL-ME §3: no bid_strategy (one fixed algorithm), no manifest (held in
-	// memory during Create only), no created_at (a block height, not a time).
 	assertNames(t, "required", required, []string{"deposit", "sdl"})
 	assertNames(t, "optional", optional, []string{"bid_timeout", "max_bid_price", "poll_interval", "provider_address", "wait_for_ready"})
 	assertNames(t, "computed", computed, []string{
@@ -85,15 +83,11 @@ func TestDeploymentResourceStableComputedFieldsUseState(t *testing.T) {
 		})
 	}
 
-	// Identity and price cannot move without the lease being replaced, so
-	// carrying them from state keeps them off every plan as "known after apply".
 	for _, name := range []string{"id", "dseq", "selected_provider", "lease_id", "price"} {
 		if !carries(name) {
 			t.Errorf("%q should use state for unknown", name)
 		}
 	}
-	// Status and endpoints change while the deployment runs; carrying them
-	// would hide a real change behind a stale value.
 	for _, name := range []string{"status", "endpoint"} {
 		if carries(name) {
 			t.Errorf("%q must not use state for unknown: it changes at runtime", name)
@@ -101,7 +95,6 @@ func TestDeploymentResourceStableComputedFieldsUseState(t *testing.T) {
 	}
 }
 
-// deploymentConfig is a minimal configuration whose only variable is the SDL.
 func deploymentConfig(sdl string) string {
 	return `
 provider "akash" {}
@@ -113,9 +106,6 @@ resource "akash_deployment" "test" {
 `
 }
 
-// TestDeploymentSDLValidationPlanOnly drives the SDL validator through a real
-// terraform plan, which is the only way to prove it is actually wired into the
-// resource's schema rather than merely correct in isolation.
 func TestDeploymentSDLValidationPlanOnly(t *testing.T) {
 	t.Setenv("AKASH_CONSOLE_API_KEY", "plan-only-never-used")
 

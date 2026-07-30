@@ -12,10 +12,6 @@ import (
 
 var _ validator.String = sdlValidator{}
 
-// sdlValidator checks that the SDL is non-empty and parses as YAML — nothing
-// more. A structural model kept here would drift from the real SDL, and the
-// API's own rejection names the offending group and service more precisely
-// than this provider could.
 type sdlValidator struct{}
 
 func (sdlValidator) Description(context.Context) string {
@@ -44,9 +40,6 @@ func (v sdlValidator) ValidateString(ctx context.Context, req validator.StringRe
 
 var _ validator.String = endpointValidator{}
 
-// endpointValidator requires HTTPS. The API key travels on every request, so a
-// plaintext endpoint leaks it — except to loopback, which is exempt so tests
-// and local mocks can point the provider at an httptest server.
 type endpointValidator struct{}
 
 func (endpointValidator) Description(context.Context) string {

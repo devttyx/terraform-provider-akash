@@ -22,10 +22,6 @@ import (
 	"github.com/devttyx/terraform-provider-akash/internal/akash"
 )
 
-// --- mock API -------------------------------------------------------------
-
-// mockAPI serves a handler per "METHOD /path" prefix and counts every hit, so a
-// poll loop can be driven by the counter instead of by wall-clock time.
 type mockAPI struct {
 	t      *testing.T
 	routes map[string]http.HandlerFunc
@@ -38,8 +34,6 @@ func newMockAPI(t *testing.T, routes map[string]http.HandlerFunc) (*deploymentRe
 	return &deploymentResource{client: client}, m
 }
 
-// mockClient builds a client pointed at the mock server, for the data sources
-// that have no resource to hang off.
 func mockClient(t *testing.T, routes map[string]http.HandlerFunc) (*akash.Client, *mockAPI) {
 	t.Helper()
 	m := &mockAPI{t: t, routes: routes, hits: map[string]*atomic.Int64{}}
@@ -76,15 +70,12 @@ func (m *mockAPI) count(key string) int64 {
 	return c.Load()
 }
 
-// json replies with a fixed body and status.
 func json(status int, body string) http.HandlerFunc {
 	return func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(status)
 		w.Write([]byte(body))
 	}
 }
-
-// --- canned payloads ------------------------------------------------------
 
 const (
 	testDseq     = "1785046161516"
@@ -101,7 +92,6 @@ const (
 	noBidsBody = `{"data":[]}`
 )
 
-// statusBody renders a GET /v1/deployments/{dseq} payload.
 func statusBody(state string, ready, total int) string {
 	return `{"data":{"deployment":{"id":{"owner":"o","dseq":"` + testDseq + `"},"state":"` + state + `"},
 	  "leases":[{"id":{"owner":"o","dseq":"` + testDseq + `","gseq":1,"oseq":1,"provider":"` + testProvider + `"},
@@ -112,8 +102,6 @@ func statusBody(state string, ready, total int) string {
 }
 
 func itoa(i int) string { return strconv.Itoa(i) }
-
-// --- model plumbing -------------------------------------------------------
 
 var testCtx = context.Background()
 
@@ -127,7 +115,6 @@ func timeoutsNull() timeouts.Value {
 	return timeouts.Value{Object: types.ObjectNull(timeoutAttrs)}
 }
 
-// timeoutsOf sets one timeout so a test never waits on the 30-minute default.
 func timeoutsOf(t *testing.T, name, d string) timeouts.Value {
 	t.Helper()
 	attrs := map[string]attr.Value{
@@ -143,9 +130,6 @@ func timeoutsOf(t *testing.T, name, d string) timeouts.Value {
 	return timeouts.Value{Object: obj}
 }
 
-// plannedModel is a create plan: config values set, every computed value
-// unknown, and the polling intervals short enough that a loop costs no
-// measurable time.
 func plannedModel() deploymentModel {
 	return deploymentModel{
 		SDL:             types.StringValue(testSDL),
@@ -171,7 +155,6 @@ func plannedModel() deploymentModel {
 	}
 }
 
-// storedModel is what prior state looks like for a live deployment.
 func storedModel() deploymentModel {
 	m := plannedModel()
 	m.ID = types.StringValue(testDseq)
@@ -209,7 +192,6 @@ func planOf(t *testing.T, m deploymentModel) tfsdk.Plan {
 	return tfsdk.Plan{Schema: s.Schema, Raw: s.Raw}
 }
 
-// diagString flattens diagnostics so a test can assert on their content.
 func diagString(d diag.Diagnostics) string {
 	var b strings.Builder
 	for _, e := range d {
@@ -218,7 +200,6 @@ func diagString(d diag.Diagnostics) string {
 	return b.String()
 }
 
-// readModel decodes whatever the CRUD method wrote back.
 func readModel(t *testing.T, s tfsdk.State) deploymentModel {
 	t.Helper()
 	var m deploymentModel
@@ -227,8 +208,6 @@ func readModel(t *testing.T, s tfsdk.State) deploymentModel {
 	}
 	return m
 }
-
-// --- Task 7: Create -------------------------------------------------------
 
 func TestCreateHappyPath(t *testing.T) {
 	r, api := newMockAPI(t, map[string]http.HandlerFunc{
@@ -271,9 +250,6 @@ func TestCreateHappyPath(t *testing.T) {
 	}
 }
 
-// TestCreateBidTimeoutClosesDeployment is the successful-close branch: the
-// deployment exists and is billing, the close works, so nothing is left to
-// manage and no state may be written.
 func TestCreateBidTimeoutClosesDeployment(t *testing.T) {
 	r, api := newMockAPI(t, map[string]http.HandlerFunc{
 		"POST /v1/deployments":   json(http.StatusCreated, createdBody),
@@ -301,17 +277,12 @@ func TestCreateBidTimeoutClosesDeployment(t *testing.T) {
 	}
 }
 
-// TestCreateFailedCloseWritesState is the branch that leaks money if it is
-// wrong: the deployment is live, the close failed, and only a later destroy can
-// shut it down — which it can only do if the resource is in state.
 func TestCreateFailedCloseWritesState(t *testing.T) {
 	r, api := newMockAPI(t, map[string]http.HandlerFunc{
-		"POST /v1/deployments": json(http.StatusCreated, createdBody),
-		"GET /v1/bids":         json(http.StatusOK, bidsBody),
-		"POST /v1/leases":      json(http.StatusOK, statusBody("active", 0, 1)),
-		// Never reaches its replica count, so wait_for_ready times out.
-		"GET /v1/deployments": json(http.StatusOK, statusBody("active", 0, 1)),
-		// 403 is not retried by the transport, so the close fails at once.
+		"POST /v1/deployments":   json(http.StatusCreated, createdBody),
+		"GET /v1/bids":           json(http.StatusOK, bidsBody),
+		"POST /v1/leases":        json(http.StatusOK, statusBody("active", 0, 1)),
+		"GET /v1/deployments":    json(http.StatusOK, statusBody("active", 0, 1)),
 		"DELETE /v1/deployments": json(http.StatusForbidden, `{"error":"ForbiddenError","message":"not authorized"}`),
 	})
 
@@ -345,8 +316,6 @@ func TestCreateFailedCloseWritesState(t *testing.T) {
 		t.Errorf("diagnostics do not tell the user to destroy: %s", diagString(resp.Diagnostics))
 	}
 }
-
-// --- Task 7: Read ---------------------------------------------------------
 
 func TestReadRefreshesComputedFields(t *testing.T) {
 	drifted := strings.Replace(statusBody("active", 1, 1), "web.ingress.example.com", "moved.ingress.example.com", 1)
@@ -388,9 +357,6 @@ func TestReadRemovesMissingDeployment(t *testing.T) {
 	}
 }
 
-// TestReadRemovesClosedDeployment covers probe §5.2: a closed deployment
-// answers 200 with state "closed" forever and never 404s, so a 404-only Read
-// would keep a dead resource in state indefinitely.
 func TestReadRemovesClosedDeployment(t *testing.T) {
 	r, _ := newMockAPI(t, map[string]http.HandlerFunc{
 		"GET /v1/deployments": json(http.StatusOK, statusBody("closed", 0, 1)),
@@ -407,10 +373,6 @@ func TestReadRemovesClosedDeployment(t *testing.T) {
 	}
 }
 
-// TestReadIgnoresServerSideSDL locks in the deliberate blind spot: out-of-band
-// SDL changes are invisible. The API does not return sdl today, so the payload
-// here carries one anyway — Read must ignore it rather than overwrite the
-// user's configured value and manufacture a permanent diff.
 func TestReadIgnoresServerSideSDL(t *testing.T) {
 	withSDL := strings.Replace(statusBody("active", 1, 1),
 		`"state":"active"}`, `"state":"active","sdl":"version: \"2.0\"\nservices:\n  web:\n    image: redis\n"}`, 1)
@@ -434,8 +396,6 @@ func TestReadIgnoresServerSideSDL(t *testing.T) {
 	}
 }
 
-// --- wiring ---------------------------------------------------------------
-
 func TestResourceConfigure(t *testing.T) {
 	client := akash.New("https://example.invalid", "k", "ua", time.Second)
 
@@ -449,7 +409,6 @@ func TestResourceConfigure(t *testing.T) {
 		t.Error("Configure did not wire the provider's client")
 	}
 
-	// Terraform calls Configure with no data during validate; that is not an error.
 	bare := &deploymentResource{}
 	bareResp := &fwresource.ConfigureResponse{}
 	bare.Configure(testCtx, fwresource.ConfigureRequest{}, bareResp)
@@ -457,8 +416,6 @@ func TestResourceConfigure(t *testing.T) {
 		t.Errorf("Configure with no provider data errored: %v", bareResp.Diagnostics)
 	}
 }
-
-// --- Task 8: Update -------------------------------------------------------
 
 const newSDL = "version: \"2.0\"\nservices:\n  web:\n    image: nginx:1.27\n"
 
@@ -503,16 +460,12 @@ func TestUpdateAccepted(t *testing.T) {
 	}
 }
 
-// TestUpdateRejected covers probe §5.4: a resource change is refused with 422
-// and the deployment is left completely unharmed, so the prior state must
-// survive intact and the user must be told to replace rather than retry.
 func TestUpdateRejected(t *testing.T) {
 	r, _ := newMockAPI(t, map[string]http.HandlerFunc{
 		"PUT /v1/deployments": json(http.StatusUnprocessableEntity,
 			`{"error":"ValidationError","message":"manifest cross-validation error: group web: CPU resources mismatch"}`),
 	})
 
-	// The framework hands Update a response pre-loaded with the planned state.
 	resp := &fwresource.UpdateResponse{State: stateOf(t, updatePlan())}
 	r.Update(testCtx, fwresource.UpdateRequest{
 		Plan:  planOf(t, updatePlan()),
@@ -533,10 +486,6 @@ func TestUpdateRejected(t *testing.T) {
 	}
 }
 
-// TestUpdateAcceptedButNeverReadyWritesState covers the other half of the
-// accepted update: the new SDL is applied and billing, so state must record it
-// even though the readiness wait failed — and it must contain no unknowns,
-// which Terraform refuses to persist.
 func TestUpdateAcceptedButNeverReadyWritesState(t *testing.T) {
 	r, _ := newMockAPI(t, map[string]http.HandlerFunc{
 		"PUT /v1/deployments": json(http.StatusOK, statusBody("active", 0, 1)),
@@ -545,8 +494,6 @@ func TestUpdateAcceptedButNeverReadyWritesState(t *testing.T) {
 
 	plan := updatePlan()
 	plan.Timeouts = timeoutsOf(t, "update", "200ms")
-	// What the framework really hands Update: the plan, with the volatile
-	// computed values still unknown.
 	planned := plan
 	planned.Status = types.StringUnknown()
 	planned.ReadyReplicas = types.Int64Unknown()
@@ -574,8 +521,6 @@ func TestUpdateAcceptedButNeverReadyWritesState(t *testing.T) {
 	}
 }
 
-// --- Task 8: Delete -------------------------------------------------------
-
 func TestDeleteClosesDeployment(t *testing.T) {
 	r, api := newMockAPI(t, map[string]http.HandlerFunc{
 		"DELETE /v1/deployments": json(http.StatusOK, `{"data":{"success":true}}`),
@@ -593,9 +538,6 @@ func TestDeleteClosesDeployment(t *testing.T) {
 	}
 }
 
-// TestDeleteAlreadyGone re-runs a destroy against a deployment that is no
-// longer there. Probe §5.3: a repeat DELETE answers 400 "Deployment closed",
-// not 404, so both have to count as success.
 func TestDeleteAlreadyGone(t *testing.T) {
 	for _, tc := range []struct {
 		name   string
@@ -621,9 +563,6 @@ func TestDeleteAlreadyGone(t *testing.T) {
 	}
 }
 
-// TestDeletePollsUntilClosed proves the close is confirmed rather than assumed:
-// the API accepts the DELETE while the deployment is still reported active for
-// a few blocks, and destroy must not return until it is actually closed.
 func TestDeletePollsUntilClosed(t *testing.T) {
 	var gets atomic.Int64
 	r, api := newMockAPI(t, map[string]http.HandlerFunc{

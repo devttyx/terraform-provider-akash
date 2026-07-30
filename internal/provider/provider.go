@@ -24,7 +24,6 @@ type akashProvider struct {
 	version string
 }
 
-// New returns a provider factory for the given build version.
 func New(version string) func() provider.Provider {
 	return func() provider.Provider {
 		return &akashProvider{version: version}
@@ -36,8 +35,6 @@ func (p *akashProvider) Metadata(_ context.Context, _ provider.MetadataRequest, 
 	resp.Version = p.version
 }
 
-// apiKeyEnvVar is the fallback source for api_key, so the key can stay out of
-// the configuration files and out of any state Terraform writes.
 const apiKeyEnvVar = "AKASH_CONSOLE_API_KEY"
 
 const (
@@ -90,8 +87,6 @@ func (p *akashProvider) Configure(ctx context.Context, req provider.ConfigureReq
 	}
 
 	if cfg.APIKey.IsUnknown() {
-		// Without this the unknown reads as "" and the user gets a "missing
-		// api_key" error for a key they did supply, just not yet.
 		resp.Diagnostics.AddAttributeError(path.Root("api_key"), "Unknown API key",
 			"api_key is not known at plan time. Set it from a static value or from "+apiKeyEnvVar+" instead of another resource's output.")
 		return
@@ -118,10 +113,6 @@ func (p *akashProvider) Configure(ctx context.Context, req provider.ConfigureReq
 		timeout = parsed
 	}
 
-	// ponytail: only api_key is checked for unknown. An unknown endpoint,
-	// http_timeout or user_agent silently falls back to its default instead of
-	// erroring. Upgrade path: the same IsUnknown guard per attribute, worth
-	// adding the first time someone wires one of them to a resource output.
 	endpoint := cfg.Endpoint.ValueString()
 	if endpoint == "" {
 		endpoint = defaultEndpoint

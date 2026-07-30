@@ -16,7 +16,6 @@ import (
 	"time"
 )
 
-// request records what the client actually sent.
 type request struct {
 	method string
 	path   string
@@ -33,8 +32,6 @@ func readFixture(t *testing.T, name string) []byte {
 	return body
 }
 
-// fixtureClient serves testdata/probe/<fixture> for every request and records
-// the last one, so each method is exercised against its recorded response.
 func fixtureClient(t *testing.T, status int, fixture string) (*Client, *request) {
 	t.Helper()
 	body := readFixture(t, fixture)
@@ -97,7 +94,6 @@ func TestListBids(t *testing.T) {
 		t.Fatalf("len(bids) = %d, want 8", len(bids))
 	}
 
-	// The bid the probe actually leased: cheapest of the eight.
 	want := Bid{
 		ID: LeaseID{
 			Owner:    "akash1fev4msa9lyr7sunglfwpz8krke737zu6e9zjl5",
@@ -134,8 +130,6 @@ func TestCreateLease(t *testing.T) {
 	if rec.method != http.MethodPost || rec.path != "/v1/leases" {
 		t.Errorf("request = %s %s, want POST /v1/leases", rec.method, rec.path)
 	}
-	// The lease payload is not `data`-wrapped, and carries only the four
-	// identifiers the API accepts.
 	want := `{"manifest":"[{\"name\":\"dcloud\"}]","leases":[{"dseq":"1785046161516","gseq":1,"oseq":1,"provider":"akash1sevd2ymtty3dpq9ycxgkhuzzk4fe6mchqdwd4e"}]}`
 	if rec.body != want {
 		t.Errorf("body  = %s\nwant = %s", rec.body, want)
@@ -158,7 +152,7 @@ func TestGetDeployment(t *testing.T) {
 		fixture     string
 		wantState   string
 		wantLease   string
-		wantService *Service // nil once the lease is closed and status disappears
+		wantService *Service
 	}{
 		{
 			name:      "active deployment",
@@ -252,7 +246,6 @@ func TestUpdateDeployment(t *testing.T) {
 		if rec.method != http.MethodPut || rec.path != "/v1/deployments/1785046161516" {
 			t.Errorf("request = %s %s, want PUT /v1/deployments/1785046161516", rec.method, rec.path)
 		}
-		// No deposit: an update must not restate the escrow.
 		if want := `{"data":{"sdl":"version: \"2.0\""}}`; rec.body != want {
 			t.Errorf("body = %s, want %s", rec.body, want)
 		}
@@ -279,7 +272,6 @@ func TestUpdateDeployment(t *testing.T) {
 		if apiErr.StatusCode != http.StatusUnprocessableEntity {
 			t.Errorf("StatusCode = %d, want 422", apiErr.StatusCode)
 		}
-		// The API names the offending group and service better than we could.
 		if !strings.Contains(apiErr.Message, `service "web": CPU resources mismatch`) {
 			t.Errorf("Message = %q, want the API's own cross-validation detail", apiErr.Message)
 		}
@@ -300,8 +292,6 @@ func TestListDeployments(t *testing.T) {
 	if s, l := rec.query.Get("skip"), rec.query.Get("limit"); s != "10" || l != "20" {
 		t.Errorf("skip/limit = %q/%q, want 10/20", s, l)
 	}
-	// The probe listed after closing: the API excludes closed deployments, so
-	// an empty page is the recorded response.
 	if len(got.Deployments) != 0 {
 		t.Errorf("Deployments = %+v, want empty", got.Deployments)
 	}
@@ -319,8 +309,6 @@ func TestDeleteDeployment(t *testing.T) {
 	}{
 		{name: "closes the deployment", status: http.StatusOK, fixture: "delete_deployment.json"},
 		{
-			// A second destroy must not fail: the API reports an already-closed
-			// deployment as 400, not 404.
 			name:    "already closed is success",
 			status:  http.StatusBadRequest,
 			fixture: "errors/400_deployment_closed.json",
@@ -370,7 +358,6 @@ func TestListProviders(t *testing.T) {
 	if rec.method != http.MethodGet || rec.path != "/v1/providers" {
 		t.Errorf("request = %s %s, want GET /v1/providers", rec.method, rec.path)
 	}
-	// /v1/providers is the one endpoint with no `data` wrapper.
 	if len(got) != 21 {
 		t.Fatalf("len(providers) = %d, want 21", len(got))
 	}
@@ -396,7 +383,6 @@ func TestListProviders(t *testing.T) {
 		if p.IsOnline || p.IsAudited {
 			t.Errorf("IsOnline/IsAudited = %v/%v, want false/false", p.IsOnline, p.IsAudited)
 		}
-		// auditedBy is dropped: isAudited already carries audit status.
 		want := Attributes{"region": "us-west-demo-daniel"}
 		if !reflect.DeepEqual(p.Attributes, want) {
 			t.Errorf("Attributes = %v, want %v", p.Attributes, want)
@@ -410,8 +396,6 @@ func TestListProviders(t *testing.T) {
 	})
 
 	t.Run("region comes from the attributes, not geo-IP", func(t *testing.T) {
-		// This provider advertises no region attribute but does report a
-		// geo-IP region and a location region; neither may stand in for it.
 		p := got[4]
 		if r := p.Attributes["region"]; r != "" {
 			t.Errorf("Attributes[region] = %q, want empty", r)
@@ -426,7 +410,6 @@ func TestListProviders(t *testing.T) {
 }
 
 func TestDeposit(t *testing.T) {
-	// escrow with the given funds/deposits, everything else trimmed away.
 	escrow := func(funds, deposits string) string {
 		return `{"data":{"escrow_account":{"state":{"funds":[` + funds + `],"deposits":[` + deposits + `]}}}}`
 	}
@@ -443,8 +426,6 @@ func TestDeposit(t *testing.T) {
 		{name: "recorded deposit of 5 ACT", fixture: "get_deployment.json", want: 5},
 		{name: "closed deployment has no deposits", fixture: "get_deployment_closed.json", want: 0},
 		{
-			// A skipped term would under-report the deposit, which is just as
-			// destructive as reading the decayed funds.
 			name:    "malformed amount errors rather than under-reporting",
 			raw:     escrow(amount("0"), deposit("not-a-number")),
 			wantErr: true,
@@ -455,8 +436,6 @@ func TestDeposit(t *testing.T) {
 			want: 7.5,
 		},
 		{
-			// funds decays as the lease settles; reading it would present a
-			// changed prior and replace a live paid deployment.
 			name: "ignores decayed funds",
 			raw:  escrow(amount("4870000.000000000000000000"), deposit("5000000.000000000000000000")),
 			want: 5,
@@ -494,7 +473,7 @@ func TestDeposit(t *testing.T) {
 func TestPriceRat(t *testing.T) {
 	tests := []struct {
 		amount  string
-		want    string // exact decimal, proving no float rounding
+		want    string
 		wantErr bool
 	}{
 		{amount: "0.383802000000000000", want: "191901/500000"},

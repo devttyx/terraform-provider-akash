@@ -27,8 +27,6 @@ func (d *deploymentsDataSource) Metadata(_ context.Context, req datasource.Metad
 	resp.TypeName = req.ProviderTypeName + "_deployments"
 }
 
-// defaultListLimit is the page size when the caller does not set one. Data
-// source schemas have no Default, so it is applied when limit reads null.
 const defaultListLimit = 100
 
 func (d *deploymentsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
