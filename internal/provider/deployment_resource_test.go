@@ -51,7 +51,7 @@ func TestDeploymentResourceSchemaShape(t *testing.T) {
 	slices.Sort(computed)
 
 	assertNames(t, "required", required, []string{"deposit", "sdl"})
-	assertNames(t, "optional", optional, []string{"bid_timeout", "max_bid_price", "poll_interval", "provider_address", "wait_for_ready"})
+	assertNames(t, "optional", optional, []string{"audited_only", "bid_timeout", "max_bid_price", "poll_interval", "provider_address", "wait_for_ready"})
 	assertNames(t, "computed", computed, []string{
 		"dseq", "endpoint", "endpoints", "gseq", "id", "lease_id", "oseq", "price", "ready_replicas", "selected_provider", "status",
 	})

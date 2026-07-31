@@ -28,15 +28,18 @@ func parsePrice(s string) (*big.Rat, string, error) {
 	return amount, s[split:], nil
 }
 
-func noMatchError(dseq string, seen int, providerAddress, maxBidPrice string) error {
+func noMatchError(dseq string, seen int, providerAddress, maxBidPrice string, auditedOnly bool) error {
 	filters := "none"
-	if providerAddress != "" || maxBidPrice != "" {
+	if providerAddress != "" || maxBidPrice != "" || auditedOnly {
 		var set []string
 		if providerAddress != "" {
 			set = append(set, "provider_address = "+strconv.Quote(providerAddress))
 		}
 		if maxBidPrice != "" {
 			set = append(set, "max_bid_price = "+strconv.Quote(maxBidPrice))
+		}
+		if auditedOnly {
+			set = append(set, "audited_only = true")
 		}
 		filters = strings.Join(set, ", ")
 	}
@@ -50,7 +53,9 @@ Check:
 		dseq, seen, filters)
 }
 
-func SelectBid(dseq string, bids []akash.Bid, providerAddress, maxBidPrice string) (akash.Bid, error) {
+// SelectBid picks the cheapest bid that passes the filters. audited is the set
+// of audited provider addresses; nil means audit status is not enforced.
+func SelectBid(dseq string, bids []akash.Bid, providerAddress, maxBidPrice string, audited map[string]bool) (akash.Bid, error) {
 	var ceiling *big.Rat
 	var ceilingDenom string
 	if maxBidPrice != "" {
@@ -63,6 +68,9 @@ func SelectBid(dseq string, bids []akash.Bid, providerAddress, maxBidPrice strin
 	kept := make([]priced, 0, len(bids))
 	for _, b := range bids {
 		if providerAddress != "" && b.ID.Provider != providerAddress {
+			continue
+		}
+		if audited != nil && !audited[b.ID.Provider] {
 			continue
 		}
 		price, err := b.Price.Rat()
@@ -84,7 +92,7 @@ func SelectBid(dseq string, bids []akash.Bid, providerAddress, maxBidPrice strin
 	}
 
 	if len(kept) == 0 {
-		return akash.Bid{}, noMatchError(dseq, len(bids), providerAddress, maxBidPrice)
+		return akash.Bid{}, noMatchError(dseq, len(bids), providerAddress, maxBidPrice, audited != nil)
 	}
 
 	slices.SortStableFunc(kept, func(a, b priced) int {

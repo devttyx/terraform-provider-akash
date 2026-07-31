@@ -85,7 +85,11 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 			},
 
 			"provider_address": schema.StringAttribute{
-				MarkdownDescription: "Lease only from this provider. Without it the cheapest bid wins, which can pick a different provider each time the deployment is replaced.",
+				MarkdownDescription: "Lease only from this provider. Without it the cheapest bid wins, which can pick a different provider each time the deployment is replaced; see `audited_only` for limiting that to audited providers.",
+				Optional:            true,
+			},
+			"audited_only": schema.BoolAttribute{
+				MarkdownDescription: "Only accept bids from audited providers. Off by default: any provider that undercuts on price wins the workload — and sees any secrets in the SDL's environment. Applies when a bid is selected, so at create or replace time only.",
 				Optional:            true,
 			},
 			"max_bid_price": schema.StringAttribute{
@@ -172,6 +176,7 @@ type deploymentModel struct {
 	SDL             types.String `tfsdk:"sdl"`
 	Deposit         types.String `tfsdk:"deposit"`
 	ProviderAddress types.String `tfsdk:"provider_address"`
+	AuditedOnly     types.Bool   `tfsdk:"audited_only"`
 	MaxBidPrice     types.String `tfsdk:"max_bid_price"`
 	WaitForReady    types.Bool   `tfsdk:"wait_for_ready"`
 	BidTimeout      types.String `tfsdk:"bid_timeout"`
@@ -306,13 +311,27 @@ func (r *deploymentResource) lease(ctx context.Context, plan deploymentModel, cr
 	bidCtx, cancel := context.WithTimeout(ctx, bidTimeout)
 	defer cancel()
 
+	var audited map[string]bool
+	if plan.AuditedOnly.ValueBool() {
+		providers, err := r.client.ListProviders(bidCtx)
+		if err != nil {
+			return nil, fmt.Errorf("listing providers to enforce audited_only: %w", err)
+		}
+		audited = make(map[string]bool, len(providers))
+		for _, p := range providers {
+			if p.IsAudited {
+				audited[p.Owner] = true
+			}
+		}
+	}
+
 	var winner akash.Bid
 	err := poll(bidCtx, interval, func(ctx context.Context) (bool, error) {
 		bids, err := r.client.ListBids(ctx, created.Dseq)
 		if err != nil {
 			return false, err
 		}
-		winner, err = SelectBid(created.Dseq, bids, plan.ProviderAddress.ValueString(), plan.MaxBidPrice.ValueString())
+		winner, err = SelectBid(created.Dseq, bids, plan.ProviderAddress.ValueString(), plan.MaxBidPrice.ValueString(), audited)
 		return err == nil, err
 	})
 	if err != nil {

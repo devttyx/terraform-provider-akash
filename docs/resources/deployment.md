@@ -81,10 +81,11 @@ output "url" {
 
 ### Optional
 
+- `audited_only` (Boolean) Only accept bids from audited providers. Off by default: any provider that undercuts on price wins the workload — and sees any secrets in the SDL's environment. Applies when a bid is selected, so at create or replace time only.
 - `bid_timeout` (String) How long to wait for a matching bid, as a Go duration. Defaults to `5m`.
 - `max_bid_price` (String) Reject bids above this price, as an amount and a denom, e.g. `"1.5uact"`. Compared literally against the bid's own denom. A mismatched denom is an error, never a conversion. Bids settle in `uact`, even though SDL prices are quoted in `uakt`.
 - `poll_interval` (String) How often to poll for bids and for readiness, as a Go duration. Defaults to `10s`.
-- `provider_address` (String) Lease only from this provider. Without it the cheapest bid wins, which can pick a different provider each time the deployment is replaced.
+- `provider_address` (String) Lease only from this provider. Without it the cheapest bid wins, which can pick a different provider each time the deployment is replaced; see `audited_only` for limiting that to audited providers.
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
 - `wait_for_ready` (Boolean) Wait for every reported service to reach its replica count before the apply completes. Defaults to `true`.
 

@@ -18,7 +18,7 @@ func bid(provider, amount string) akash.Bid {
 func TestSelectBidFiltersByProviderAddress(t *testing.T) {
 	bids := []akash.Bid{bid("akash1aaa", "1.000000000000000000"), bid("akash1bbb", "0.500000000000000000")}
 
-	got, err := SelectBid("123", bids, "akash1aaa", "")
+	got, err := SelectBid("123", bids, "akash1aaa", "", nil)
 	if err != nil {
 		t.Fatalf("SelectBid: %v", err)
 	}
@@ -33,7 +33,7 @@ func TestSelectBidFiltersByMaxBidPrice(t *testing.T) {
 		bid("akash1bbb", "1.500000000000000000"),
 	}
 
-	got, err := SelectBid("123", bids[1:], "", "1.5uact")
+	got, err := SelectBid("123", bids[1:], "", "1.5uact", nil)
 	if err != nil {
 		t.Fatalf("SelectBid at ceiling: %v", err)
 	}
@@ -41,7 +41,7 @@ func TestSelectBidFiltersByMaxBidPrice(t *testing.T) {
 		t.Errorf("at ceiling: provider = %q, want akash1bbb", got.ID.Provider)
 	}
 
-	if _, err := SelectBid("123", []akash.Bid{bid("akash1ccc", "2")}, "", "1.5uact"); err == nil {
+	if _, err := SelectBid("123", []akash.Bid{bid("akash1ccc", "2")}, "", "1.5uact", nil); err == nil {
 		t.Error("over ceiling: want error, got nil")
 	}
 }
@@ -49,7 +49,7 @@ func TestSelectBidFiltersByMaxBidPrice(t *testing.T) {
 func TestSelectBidNoMatchDiagnostic(t *testing.T) {
 	bids := []akash.Bid{bid("akash1aaa", "0.4"), bid("akash1bbb", "0.9"), bid("akash1ccc", "0.9")}
 
-	_, err := SelectBid("1785046161516", bids, "akash1zzz", "0.1uact")
+	_, err := SelectBid("1785046161516", bids, "akash1zzz", "0.1uact", nil)
 	if err == nil {
 		t.Fatal("want no-match error, got nil")
 	}
@@ -71,7 +71,7 @@ func TestSelectBidNoMatchDiagnostic(t *testing.T) {
 }
 
 func TestSelectBidRejectsDenomMismatch(t *testing.T) {
-	_, err := SelectBid("123", []akash.Bid{bid("akash1aaa", "0.4")}, "", "10000uakt")
+	_, err := SelectBid("123", []akash.Bid{bid("akash1aaa", "0.4")}, "", "10000uakt", nil)
 	if err == nil {
 		t.Fatal("want denom mismatch error, got nil")
 	}
@@ -89,12 +89,36 @@ func TestSelectBidTakesCheapest(t *testing.T) {
 		bid("akash1ccc", "2.000000000000000000"),
 	}
 
-	got, err := SelectBid("123", bids, "", "")
+	got, err := SelectBid("123", bids, "", "", nil)
 	if err != nil {
 		t.Fatalf("SelectBid: %v", err)
 	}
 	if got.ID.Provider != "akash1bbb" {
 		t.Errorf("provider = %q, want akash1bbb", got.ID.Provider)
+	}
+}
+
+func TestSelectBidFiltersByAuditStatus(t *testing.T) {
+	bids := []akash.Bid{
+		bid("akash1cheap", "0.400000000000000000"),
+		bid("akash1audited", "0.900000000000000000"),
+	}
+	audited := map[string]bool{"akash1audited": true}
+
+	got, err := SelectBid("123", bids, "", "", audited)
+	if err != nil {
+		t.Fatalf("SelectBid: %v", err)
+	}
+	if got.ID.Provider != "akash1audited" {
+		t.Errorf("provider = %q, want akash1audited even though akash1cheap undercuts it", got.ID.Provider)
+	}
+
+	_, err = SelectBid("123", bids[:1], "", "", audited)
+	if err == nil {
+		t.Fatal("only unaudited bids: want no-match error, got nil")
+	}
+	if !strings.Contains(err.Error(), "audited_only = true") {
+		t.Errorf("diagnostic does not mention the audited_only filter:\n%s", err)
 	}
 }
 
@@ -105,7 +129,7 @@ func TestSelectBidTieBreaksOnProviderAddress(t *testing.T) {
 		bid("akash1bbb", "0.500000000000000000"),
 	}
 
-	got, err := SelectBid("123", bids, "", "")
+	got, err := SelectBid("123", bids, "", "", nil)
 	if err != nil {
 		t.Fatalf("SelectBid: %v", err)
 	}
