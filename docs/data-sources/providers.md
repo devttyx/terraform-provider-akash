@@ -3,12 +3,12 @@
 page_title: "akash_providers Data Source - akash"
 subcategory: ""
 description: |-
-  Lists Akash providers. The endpoint ignores query parameters, so every filter is applied here rather than server-side.
+  Lists Akash providers and filters them client-side. The Console API endpoint does not accept query parameters.
 ---
 
 # akash_providers (Data Source)
 
-Lists Akash providers. The endpoint ignores query parameters, so every filter is applied here rather than server-side.
+Lists Akash providers and filters them client-side. The Console API endpoint does not accept query parameters.
 
 ## Example Usage
 
@@ -31,7 +31,7 @@ resource "akash_deployment" "pinned" {
 ### Optional
 
 - `address` (String) Return only the provider at this address, matched exactly.
-- `online` (Boolean) Return only providers the API reports as online. Defaults to `true`; roughly 3% of known providers are online, so an unfiltered list would mostly be unusable addresses.
+- `online` (Boolean) Return only providers the API reports as online. Defaults to `true`; most known provider records are offline, so the default returns addresses likely to accept leases.
 - `region` (String) Return only providers advertising this `region` attribute, matched exactly. Region metadata is provider-advertised and inconsistent across the network, so a region filter can legitimately return nothing. Providers advertising no region are excluded when this is set.
 
 ### Read-Only
@@ -44,8 +44,8 @@ resource "akash_deployment" "pinned" {
 Read-Only:
 
 - `address` (String) The provider's on-chain address.
-- `attributes` (Map of String) Every attribute the provider advertises, verbatim and unnormalised. The escape hatch for everything not modelled above.
-- `country` (String) Geo-IP country code, or null. Advisory only — it is not the placement vocabulary.
+- `attributes` (Map of String) Every attribute the provider advertises, verbatim and unnormalized. Use this for provider metadata that is not modeled above.
+- `country` (String) Geo-IP country code, or null. Advisory only; it is not the placement vocabulary.
 - `host_uri` (String) The provider's gateway URI.
 - `online` (Boolean) Whether the API's last check reached the provider.
 - `region` (String) The provider's advertised `region` attribute, or null. This is the vocabulary SDL placement matches, not the API's geo-IP `ipRegion`.

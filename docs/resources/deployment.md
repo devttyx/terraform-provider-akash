@@ -3,24 +3,24 @@
 page_title: "akash_deployment Resource - akash"
 subcategory: ""
 description: |-
-  An Akash deployment: an SDL submitted to the network, a bid accepted, and a lease held open against an escrow deposit.
-  ~> This resource costs real money. Creating it funds an escrow from your Console credits and bills against it until the lease is closed. A closed deployment is removed from state on the next refresh, whether Terraform closed it or the network did.
-  ~> Out-of-band SDL changes are invisible. The Console API never returns a deployment's SDL, so an out-of-band edit — through the Console, or by anyone else holding the key — produces no drift and no plan. Terraform reports only what it last applied. If you suspect the running deployment no longer matches this configuration, replace it rather than trusting an empty plan.
-  ~> Import cannot recover everything. terraform import and import {} adopt a deployment by its dseq and populate every computed field, and deposit is recovered from the escrow. Terraform cannot recover the sdl — the API does not return it — so write it into the configuration before importing. The first apply afterwards sends it as an in-place update, never a replacement.
-  ~> Changing deposit replaces the deployment. There is no top-up endpoint; a deposit is accepted only when the deployment is created. Topping up through the Console is invisible to Terraform and produces no plan.
+  Manages an Akash deployment by submitting SDL, selecting a bid, creating a lease, and keeping that lease open with an escrow deposit.
+  Deployments cost real money from Console credits while the lease is open. A closed deployment is removed from state on the next refresh, whether Terraform or the network closed it.
+  Changes made out-of-band to SDL are invisible because the Console API does not return SDL. Terraform can only compare the configured sdl with the value it last stored in state.
+  Import adopts a deployment by dseq and populates computed fields. Terraform cannot recover the sdl from the API, so add the SDL to configuration before importing.
+  Changing deposit replaces the deployment. The Console API accepts the deposit only when creating a deployment; top-ups made outside Terraform do not produce a Terraform plan.
 ---
 
 # akash_deployment (Resource)
 
-An Akash deployment: an SDL submitted to the network, a bid accepted, and a lease held open against an escrow deposit.
+Manages an Akash deployment by submitting SDL, selecting a bid, creating a lease, and keeping that lease open with an escrow deposit.
 
-~> **This resource costs real money.** Creating it funds an escrow from your Console credits and bills against it until the lease is closed. A `closed` deployment is removed from state on the next refresh, whether Terraform closed it or the network did.
+Deployments cost real money from Console credits while the lease is open. A `closed` deployment is removed from state on the next refresh, whether Terraform or the network closed it.
 
-~> **Out-of-band SDL changes are invisible.** The Console API never returns a deployment's SDL, so an out-of-band edit — through the Console, or by anyone else holding the key — produces no drift and no plan. Terraform reports only what it last applied. If you suspect the running deployment no longer matches this configuration, replace it rather than trusting an empty plan.
+Changes made out-of-band to SDL are invisible because the Console API does not return SDL. Terraform can only compare the configured `sdl` with the value it last stored in state.
 
-~> **Import cannot recover everything.** `terraform import` and `import {}` adopt a deployment by its `dseq` and populate every computed field, and `deposit` is recovered from the escrow. Terraform **cannot recover the `sdl`** — the API does not return it — so write it into the configuration before importing. The first apply afterwards sends it as an in-place update, never a replacement.
+Import adopts a deployment by `dseq` and populates computed fields. Terraform cannot recover the `sdl` from the API, so add the SDL to configuration before importing.
 
-~> **Changing `deposit` replaces the deployment.** There is no top-up endpoint; a deposit is accepted only when the deployment is created. Topping up through the Console is invisible to Terraform and produces no plan.
+Changing `deposit` replaces the deployment. The Console API accepts the deposit only when creating a deployment; top-ups made outside Terraform do not produce a Terraform plan.
 
 ## Example Usage
 
@@ -76,13 +76,13 @@ output "url" {
 
 ### Required
 
-- `deposit` (Number) Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. There is no top-up endpoint, so **changing this replaces the deployment**.
-- `sdl` (String, Sensitive) The deployment's SDL, as YAML. Validated only for being non-empty and parseable; the API performs the real validation. **Stored in state**, so any secret in its environment variables is stored too.
+- `deposit` (Number) Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. Changing this value replaces the deployment because the Console API accepts a deposit only at creation time.
+- `sdl` (String, Sensitive) The deployment SDL as YAML. Validated only for being non-empty and parseable; the Console API performs deployment validation. Stored in state, so any secret in its environment variables is stored too.
 
 ### Optional
 
 - `bid_timeout` (String) How long to wait for a matching bid, as a Go duration. Defaults to `5m`.
-- `max_bid_price` (String) Reject bids above this price, as an amount and a denom, e.g. `"1.5uact"`. Compared literally against the bid's own denom — a mismatched denom is an error, never a conversion. Bids settle in `uact`, even though SDL prices are quoted in `uakt`.
+- `max_bid_price` (String) Reject bids above this price, as an amount and a denom, e.g. `"1.5uact"`. Compared literally against the bid's own denom. A mismatched denom is an error, never a conversion. Bids settle in `uact`, even though SDL prices are quoted in `uakt`.
 - `poll_interval` (String) How often to poll for bids and for readiness, as a Go duration. Defaults to `10s`.
 - `provider_address` (String) Lease only from this provider. Without it the cheapest bid wins, which can pick a different provider each time the deployment is replaced.
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
@@ -91,7 +91,7 @@ output "url" {
 ### Read-Only
 
 - `dseq` (String) The on-chain deployment sequence number.
-- `endpoint` (String) First endpoint, or null when no service is exposed. A **bare hostname with no scheme** — write `"https://${akash_deployment.x.endpoint}"`.
+- `endpoint` (String) First endpoint, or null when no service is exposed. This is a bare hostname with no scheme; write `"https://${akash_deployment.x.endpoint}"`.
 - `endpoints` (List of String) Every endpoint the deployment's services report, as bare hostnames with no scheme.
 - `gseq` (Number) Group sequence number of the lease.
 - `id` (String) The deployment sequence number, same value as `dseq`.

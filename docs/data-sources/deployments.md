@@ -3,17 +3,16 @@
 page_title: "akash_deployments Data Source - akash"
 subcategory: ""
 description: |-
-  Lists the deployments the API key's account owns. Closed deployments are excluded by the API and never appear.
+  Lists active Akash deployments owned by the account for the configured API key. The Console API excludes closed deployments.
 ---
 
 # akash_deployments (Data Source)
 
-Lists the deployments the API key's account owns. Closed deployments are excluded by the API and never appear.
+Lists active Akash deployments owned by the account for the configured API key. The Console API excludes closed deployments.
 
 ## Example Usage
 
 ```terraform
-# Closed deployments are excluded by the API and never appear here.
 data "akash_deployments" "mine" {
   limit = 50
 }

@@ -31,7 +31,7 @@ const defaultListLimit = 100
 
 func (d *deploymentsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Lists the deployments the API key's account owns. Closed deployments are excluded by the API and never appear.",
+		MarkdownDescription: "Lists active Akash deployments owned by the account for the configured API key. The Console API excludes closed deployments.",
 		Attributes: map[string]schema.Attribute{
 			"skip": schema.Int64Attribute{
 				MarkdownDescription: "Number of deployments to skip. Applied server-side. Defaults to `0`.",

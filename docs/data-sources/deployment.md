@@ -3,12 +3,12 @@
 page_title: "akash_deployment Data Source - akash"
 subcategory: ""
 description: |-
-  Reads one Akash deployment by its sequence number. sdl is absent because the API never returns it.
+  Reads an Akash deployment by dseq. The Console API does not return SDL, so this data source does not expose an sdl attribute.
 ---
 
 # akash_deployment (Data Source)
 
-Reads one Akash deployment by its sequence number. `sdl` is absent because the API never returns it.
+Reads an Akash deployment by `dseq`. The Console API does not return SDL, so this data source does not expose an `sdl` attribute.
 
 ## Example Usage
 

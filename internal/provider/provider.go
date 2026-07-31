@@ -44,11 +44,12 @@ const (
 
 func (p *akashProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manages Akash Network deployments through the Akash Console API and its managed wallet.\n\n" +
-			"~> **This provider spends real money.** Every `akash_deployment` funds an on-chain escrow from your Console " +
-			"credits and bills against it for as long as the lease is open. `terraform apply` starts the spending and " +
-			"`terraform destroy` stops it. If an apply fails partway, check the Akash Console before assuming nothing " +
-			"was created — the diagnostics name the `dseq` of anything left running.",
+		MarkdownDescription: "Use the Akash provider to create and manage Akash Network deployments through the Akash Console API and its managed wallet.\n\n" +
+			"Configure credentials with the `" + apiKeyEnvVar + "` environment variable where possible. The `api_key` argument is available for " +
+			"non-interactive systems, but environment variables keep secrets out of Terraform configuration.\n\n" +
+			"Deployments spend real money from Console credits while leases are open. `terraform apply` can create funded deployments, and " +
+			"`terraform destroy` closes leases managed by Terraform. If an apply is interrupted or fails after a deployment is created, " +
+			"check the Akash Console for any reported `dseq` before retrying.",
 		Attributes: map[string]schema.Attribute{
 			"api_key": schema.StringAttribute{
 				MarkdownDescription: "Akash Console API key. Falls back to the `" + apiKeyEnvVar + "` environment variable, which is the recommended way to supply it.",

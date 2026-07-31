@@ -74,7 +74,7 @@ func deploymentAttributes(dseq schema.Attribute) map[string]schema.Attribute {
 
 func (d *deploymentDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Reads one Akash deployment by its sequence number. `sdl` is absent because the API never returns it.",
+		MarkdownDescription: "Reads an Akash deployment by `dseq`. The Console API does not return SDL, so this data source does not expose an `sdl` attribute.",
 		Attributes: deploymentAttributes(schema.StringAttribute{
 			MarkdownDescription: "The on-chain deployment sequence number to look up.",
 			Required:            true,

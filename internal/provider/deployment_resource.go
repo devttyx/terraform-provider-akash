@@ -60,29 +60,20 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 	stable := []planmodifier.String{stringplanmodifier.UseStateForUnknown()}
 
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "An Akash deployment: an SDL submitted to the network, a bid accepted, and a lease held open against an escrow deposit.\n\n" +
-			"~> **This resource costs real money.** Creating it funds an escrow from your Console credits and bills " +
-			"against it until the lease is closed. A `closed` deployment is removed from state on the next refresh, " +
-			"whether Terraform closed it or the network did.\n\n" +
-			"~> **Out-of-band SDL changes are invisible.** The Console API never returns a deployment's SDL, so an " +
-			"out-of-band edit — through the Console, or by anyone else holding the key — produces no drift and no plan. " +
-			"Terraform reports only what it last applied. If you suspect the running deployment no longer matches this " +
-			"configuration, replace it rather than trusting an empty plan.\n\n" +
-			"~> **Import cannot recover everything.** `terraform import` and `import {}` adopt a deployment by its " +
-			"`dseq` and populate every computed field, and `deposit` is recovered from the escrow. Terraform **cannot " +
-			"recover the `sdl`** — the API does not return it — so write it into the configuration before importing. " +
-			"The first apply afterwards sends it as an in-place update, never a replacement.\n\n" +
-			"~> **Changing `deposit` replaces the deployment.** There is no top-up endpoint; a deposit is accepted only " +
-			"when the deployment is created. Topping up through the Console is invisible to Terraform and produces no plan.",
+		MarkdownDescription: "Manages an Akash deployment by submitting SDL, selecting a bid, creating a lease, and keeping that lease open with an escrow deposit.\n\n" +
+			"Deployments cost real money from Console credits while the lease is open. A `closed` deployment is removed from state on the next refresh, whether Terraform or the network closed it.\n\n" +
+			"Changes made out-of-band to SDL are invisible because the Console API does not return SDL. Terraform can only compare the configured `sdl` with the value it last stored in state.\n\n" +
+			"Import adopts a deployment by `dseq` and populates computed fields. Terraform cannot recover the `sdl` from the API, so add the SDL to configuration before importing.\n\n" +
+			"Changing `deposit` replaces the deployment. The Console API accepts the deposit only when creating a deployment; top-ups made outside Terraform do not produce a Terraform plan.",
 		Attributes: map[string]schema.Attribute{
 			"sdl": schema.StringAttribute{
-				MarkdownDescription: "The deployment's SDL, as YAML. Validated only for being non-empty and parseable; the API performs the real validation. **Stored in state**, so any secret in its environment variables is stored too.",
+				MarkdownDescription: "The deployment SDL as YAML. Validated only for being non-empty and parseable; the Console API performs deployment validation. Stored in state, so any secret in its environment variables is stored too.",
 				Required:            true,
 				Sensitive:           true,
 				Validators:          []validator.String{sdlValidator{}},
 			},
 			"deposit": schema.Float64Attribute{
-				MarkdownDescription: "Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. There is no top-up endpoint, so **changing this replaces the deployment**.",
+				MarkdownDescription: "Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. Changing this value replaces the deployment because the Console API accepts a deposit only at creation time.",
 				Required:            true,
 				PlanModifiers: []planmodifier.Float64{float64planmodifier.RequiresReplaceIf(
 					func(_ context.Context, req planmodifier.Float64Request, resp *float64planmodifier.RequiresReplaceIfFuncResponse) {
@@ -98,7 +89,7 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 				Optional:            true,
 			},
 			"max_bid_price": schema.StringAttribute{
-				MarkdownDescription: "Reject bids above this price, as an amount and a denom, e.g. `\"1.5uact\"`. Compared literally against the bid's own denom — a mismatched denom is an error, never a conversion. Bids settle in `uact`, even though SDL prices are quoted in `uakt`.",
+				MarkdownDescription: "Reject bids above this price, as an amount and a denom, e.g. `\"1.5uact\"`. Compared literally against the bid's own denom. A mismatched denom is an error, never a conversion. Bids settle in `uact`, even though SDL prices are quoted in `uakt`.",
 				Optional:            true,
 			},
 			"wait_for_ready": schema.BoolAttribute{
@@ -162,7 +153,7 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 				Computed:            true,
 			},
 			"endpoint": schema.StringAttribute{
-				MarkdownDescription: "First endpoint, or null when no service is exposed. A **bare hostname with no scheme** — write `\"https://${akash_deployment.x.endpoint}\"`.",
+				MarkdownDescription: "First endpoint, or null when no service is exposed. This is a bare hostname with no scheme; write `\"https://${akash_deployment.x.endpoint}\"`.",
 				Computed:            true,
 			},
 			"endpoints": schema.ListAttribute{

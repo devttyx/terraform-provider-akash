@@ -32,7 +32,7 @@ func (d *providersDataSource) Metadata(_ context.Context, req datasource.Metadat
 
 func (d *providersDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Lists Akash providers. The endpoint ignores query parameters, so every filter is applied here rather than server-side.",
+		MarkdownDescription: "Lists Akash providers and filters them client-side. The Console API endpoint does not accept query parameters.",
 		Attributes: map[string]schema.Attribute{
 			"address": schema.StringAttribute{
 				MarkdownDescription: "Return only the provider at this address, matched exactly.",
@@ -43,7 +43,7 @@ func (d *providersDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 				Optional:            true,
 			},
 			"online": schema.BoolAttribute{
-				MarkdownDescription: "Return only providers the API reports as online. Defaults to `true`; roughly 3% of known providers are online, so an unfiltered list would mostly be unusable addresses.",
+				MarkdownDescription: "Return only providers the API reports as online. Defaults to `true`; most known provider records are offline, so the default returns addresses likely to accept leases.",
 				Optional:            true,
 			},
 			"providers": schema.ListNestedAttribute{
@@ -64,7 +64,7 @@ func (d *providersDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 							Computed:            true,
 						},
 						"country": schema.StringAttribute{
-							MarkdownDescription: "Geo-IP country code, or null. Advisory only — it is not the placement vocabulary.",
+							MarkdownDescription: "Geo-IP country code, or null. Advisory only; it is not the placement vocabulary.",
 							Computed:            true,
 						},
 						"online": schema.BoolAttribute{
@@ -72,7 +72,7 @@ func (d *providersDataSource) Schema(_ context.Context, _ datasource.SchemaReque
 							Computed:            true,
 						},
 						"attributes": schema.MapAttribute{
-							MarkdownDescription: "Every attribute the provider advertises, verbatim and unnormalised. The escape hatch for everything not modelled above.",
+							MarkdownDescription: "Every attribute the provider advertises, verbatim and unnormalized. Use this for provider metadata that is not modeled above.",
 							ElementType:         types.StringType,
 							Computed:            true,
 						},
