@@ -93,8 +93,12 @@ func (c *Client) attempt(req *http.Request, out any) error {
 	if out == nil {
 		return nil
 	}
-	return json.NewDecoder(resp.Body).Decode(out)
+	return json.NewDecoder(io.LimitReader(resp.Body, maxBody)).Decode(out)
 }
+
+// maxBody caps how much of a 2xx response is read; the providers list is the
+// largest legitimate response and fits with a wide margin.
+const maxBody = 8 << 20
 
 // POSTs here (create deployment/lease) are not idempotent and spend escrow: a
 // 5xx or timeout may arrive after the server already processed the request, so
