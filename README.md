@@ -54,7 +54,7 @@ provider "akash" {}
 
 ```hcl
 resource "akash_deployment" "web" {
-  deposit = 5
+  deposit = "5"
   sdl     = file("${path.module}/deploy.yaml")
 }
 

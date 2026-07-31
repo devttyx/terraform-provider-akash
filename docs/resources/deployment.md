@@ -26,7 +26,7 @@ Changing `deposit` replaces the deployment. The Console API accepts the deposit 
 
 ```terraform
 resource "akash_deployment" "web" {
-  deposit = 5
+  deposit = "5"
 
   sdl = <<-EOT
     version: "2.0"
@@ -76,7 +76,7 @@ output "url" {
 
 ### Required
 
-- `deposit` (Number) Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. Changing this value replaces the deployment because the Console API accepts a deposit only at creation time.
+- `deposit` (String) Escrow deposit in ACT (USD-pegged Console credits) as a decimal string; `"5"` becomes `5000000 uact` on chain. A string keeps the amount exact — floats cannot represent values like `0.1`. Changing this value replaces the deployment because the Console API accepts a deposit only at creation time.
 - `sdl` (String, Sensitive) The deployment SDL as YAML. Validated only for being non-empty and parseable; the Console API performs deployment validation. Stored in state, so any secret in its environment variables is stored too.
 
 ### Optional

@@ -25,12 +25,14 @@ type CreateDeploymentResponse struct {
 }
 
 type sdlRequest struct {
-	SDL     string   `json:"sdl"`
-	Deposit *float64 `json:"deposit,omitempty"`
+	SDL string `json:"sdl"`
+	// json.Number keeps the user's decimal exactly as written on the wire;
+	// float64 can't represent values like 0.1.
+	Deposit json.Number `json:"deposit,omitempty"`
 }
 
-func (c *Client) CreateDeployment(ctx context.Context, sdl string, deposit float64) (*CreateDeploymentResponse, error) {
-	body := envelope[sdlRequest]{Data: sdlRequest{SDL: sdl, Deposit: &deposit}}
+func (c *Client) CreateDeployment(ctx context.Context, sdl, deposit string) (*CreateDeploymentResponse, error) {
+	body := envelope[sdlRequest]{Data: sdlRequest{SDL: sdl, Deposit: json.Number(deposit)}}
 
 	var out envelope[CreateDeploymentResponse]
 	if err := c.do(ctx, http.MethodPost, "/v1/deployments", body, &out); err != nil {
@@ -98,17 +100,21 @@ type Escrow struct {
 
 const uactPerACT = 1e6
 
-func (d DeploymentStatus) Deposit() (float64, error) {
+// Deposit returns the summed escrow deposits in ACT as an exact decimal
+// string, e.g. "5" or "0.1"; uact is the 6-decimal base unit so six fractional
+// digits are always exact.
+func (d DeploymentStatus) Deposit() (string, error) {
 	total := new(big.Rat)
 	for _, dep := range d.Escrow.State.Deposits {
 		amount, err := dep.Balance.Rat()
 		if err != nil {
-			return 0, err
+			return "", err
 		}
 		total.Add(total, amount)
 	}
-	act, _ := total.Quo(total, big.NewRat(uactPerACT, 1)).Float64()
-	return act, nil
+	act := total.Quo(total, big.NewRat(uactPerACT, 1)).FloatString(6)
+	act = strings.TrimRight(act, "0")
+	return strings.TrimSuffix(act, "."), nil
 }
 
 type Deployment struct {

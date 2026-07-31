@@ -1,5 +1,5 @@
 resource "akash_deployment" "web" {
-  deposit = 5
+  deposit = "5"
 
   sdl = <<-EOT
     version: "2.0"

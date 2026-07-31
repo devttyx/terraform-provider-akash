@@ -58,8 +58,8 @@ func TestImportDerivesDeposit(t *testing.T) {
 	if resp.Diagnostics.HasError() {
 		t.Fatalf("ImportState: %v", resp.Diagnostics)
 	}
-	if got := readModel(t, resp.State).Deposit.ValueFloat64(); got != 5 {
-		t.Errorf("deposit = %v, want 5 derived from escrow deposits[]", got)
+	if got := readModel(t, resp.State).Deposit.ValueString(); got != "5" {
+		t.Errorf("deposit = %v, want \"5\" derived from escrow deposits[]", got)
 	}
 }
 
@@ -86,20 +86,20 @@ func TestImportPopulatesPollingDefaults(t *testing.T) {
 	}
 }
 
-func planDeposit(t *testing.T, prior, planned types.Float64) bool {
+func planDeposit(t *testing.T, prior, planned types.String) bool {
 	t.Helper()
 
-	attribute, ok := deploymentSchema(t).Attributes["deposit"].(schema.Float64Attribute)
+	attribute, ok := deploymentSchema(t).Attributes["deposit"].(schema.StringAttribute)
 	if !ok {
-		t.Fatal("deposit is not a float64 attribute")
+		t.Fatal("deposit is not a string attribute")
 	}
 
 	priorModel, plannedModel := storedModel(), storedModel()
 	priorModel.Deposit, plannedModel.Deposit = prior, planned
 
-	resp := &planmodifier.Float64Response{}
+	resp := &planmodifier.StringResponse{}
 	for _, m := range attribute.PlanModifiers {
-		m.PlanModifyFloat64(testCtx, planmodifier.Float64Request{
+		m.PlanModifyString(testCtx, planmodifier.StringRequest{
 			State:       stateOf(t, priorModel),
 			Plan:        planOf(t, plannedModel),
 			StateValue:  prior,
@@ -116,12 +116,12 @@ func planDeposit(t *testing.T, prior, planned types.Float64) bool {
 func TestDepositRequiresReplaceOnlyWhenPriorIsKnown(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
-		prior, planed types.Float64
+		prior, planed types.String
 		want          bool
 	}{
-		{"prior known and differs", types.Float64Value(5), types.Float64Value(10), true},
-		{"prior known and equal", types.Float64Value(5), types.Float64Value(5), false},
-		{"prior null", types.Float64Null(), types.Float64Value(5), false},
+		{"prior known and differs", types.StringValue("5"), types.StringValue("10"), true},
+		{"prior known and equal", types.StringValue("5"), types.StringValue("5"), false},
+		{"prior null", types.StringNull(), types.StringValue("5"), false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if got := planDeposit(t, tc.prior, tc.planed); got != tc.want {
@@ -143,7 +143,7 @@ provider "akash" {
 
 resource "akash_deployment" "test" {
   sdl     = ` + strconv.Quote(testSDL) + `
-  deposit = 5
+  deposit = "5"
 }
 `
 }

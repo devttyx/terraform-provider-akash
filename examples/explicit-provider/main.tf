@@ -22,7 +22,7 @@ data "akash_providers" "west" {
 }
 
 resource "akash_deployment" "web" {
-  deposit = 5
+  deposit = "5"
   sdl     = file("${path.module}/deploy.yaml")
 
   provider_address = data.akash_providers.west.providers[0].address

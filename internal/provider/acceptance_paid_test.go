@@ -41,13 +41,13 @@ func requirePaidAcceptance(t *testing.T) {
 	}
 }
 
-const accDeposit = 5
+const accDeposit = "5"
 
 const accConfig = `
 provider "akash" {}
 
 resource "akash_deployment" "acc" {
-  deposit     = 5
+  deposit     = "5"
   bid_timeout = "10m"
 
   sdl = <<-EOT

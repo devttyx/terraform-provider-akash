@@ -54,7 +54,7 @@ func fixtureClient(t *testing.T, status int, fixture string) (*Client, *request)
 func TestCreateDeployment(t *testing.T) {
 	c, rec := fixtureClient(t, http.StatusCreated, "create_deployment.json")
 
-	got, err := c.CreateDeployment(context.Background(), "version: \"2.0\"", 5)
+	got, err := c.CreateDeployment(context.Background(), "version: \"2.0\"", "5")
 	if err != nil {
 		t.Fatalf("CreateDeployment: %v", err)
 	}
@@ -420,11 +420,11 @@ func TestDeposit(t *testing.T) {
 		name    string
 		fixture string
 		raw     string
-		want    float64
+		want    string
 		wantErr bool
 	}{
-		{name: "recorded deposit of 5 ACT", fixture: "get_deployment.json", want: 5},
-		{name: "closed deployment has no deposits", fixture: "get_deployment_closed.json", want: 0},
+		{name: "recorded deposit of 5 ACT", fixture: "get_deployment.json", want: "5"},
+		{name: "closed deployment has no deposits", fixture: "get_deployment_closed.json", want: "0"},
 		{
 			name:    "malformed amount errors rather than under-reporting",
 			raw:     escrow(amount("0"), deposit("not-a-number")),
@@ -433,12 +433,17 @@ func TestDeposit(t *testing.T) {
 		{
 			name: "sums every deposit",
 			raw:  escrow(amount("7500000.000000000000000000"), deposit("5000000.000000000000000000")+","+deposit("2500000.000000000000000000")),
-			want: 7.5,
+			want: "7.5",
 		},
 		{
 			name: "ignores decayed funds",
 			raw:  escrow(amount("4870000.000000000000000000"), deposit("5000000.000000000000000000")),
-			want: 5,
+			want: "5",
+		},
+		{
+			name: "0.1 ACT survives exactly, no float drift",
+			raw:  escrow(amount("100000"), deposit("100000")),
+			want: "0.1",
 		},
 	}
 

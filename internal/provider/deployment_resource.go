@@ -15,7 +15,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/float64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -72,11 +71,12 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 				Sensitive:           true,
 				Validators:          []validator.String{sdlValidator{}},
 			},
-			"deposit": schema.Float64Attribute{
-				MarkdownDescription: "Escrow deposit in ACT (USD-pegged Console credits); `5` becomes `5000000 uact` on chain. Changing this value replaces the deployment because the Console API accepts a deposit only at creation time.",
+			"deposit": schema.StringAttribute{
+				MarkdownDescription: "Escrow deposit in ACT (USD-pegged Console credits) as a decimal string; `\"5\"` becomes `5000000 uact` on chain. A string keeps the amount exact — floats cannot represent values like `0.1`. Changing this value replaces the deployment because the Console API accepts a deposit only at creation time.",
 				Required:            true,
-				PlanModifiers: []planmodifier.Float64{float64planmodifier.RequiresReplaceIf(
-					func(_ context.Context, req planmodifier.Float64Request, resp *float64planmodifier.RequiresReplaceIfFuncResponse) {
+				Validators:          []validator.String{depositValidator{}},
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplaceIf(
+					func(_ context.Context, req planmodifier.StringRequest, resp *stringplanmodifier.RequiresReplaceIfFuncResponse) {
 						resp.RequiresReplace = !req.StateValue.IsNull()
 					},
 					"a changed deposit replaces the deployment",
@@ -169,13 +169,13 @@ func (r *deploymentResource) Schema(ctx context.Context, _ resource.SchemaReques
 }
 
 type deploymentModel struct {
-	SDL             types.String  `tfsdk:"sdl"`
-	Deposit         types.Float64 `tfsdk:"deposit"`
-	ProviderAddress types.String  `tfsdk:"provider_address"`
-	MaxBidPrice     types.String  `tfsdk:"max_bid_price"`
-	WaitForReady    types.Bool    `tfsdk:"wait_for_ready"`
-	BidTimeout      types.String  `tfsdk:"bid_timeout"`
-	PollInterval    types.String  `tfsdk:"poll_interval"`
+	SDL             types.String `tfsdk:"sdl"`
+	Deposit         types.String `tfsdk:"deposit"`
+	ProviderAddress types.String `tfsdk:"provider_address"`
+	MaxBidPrice     types.String `tfsdk:"max_bid_price"`
+	WaitForReady    types.Bool   `tfsdk:"wait_for_ready"`
+	BidTimeout      types.String `tfsdk:"bid_timeout"`
+	PollInterval    types.String `tfsdk:"poll_interval"`
 
 	ID               types.String `tfsdk:"id"`
 	Dseq             types.String `tfsdk:"dseq"`
@@ -286,7 +286,7 @@ func (r *deploymentResource) Create(ctx context.Context, req resource.CreateRequ
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	created, err := r.client.CreateDeployment(ctx, plan.SDL.ValueString(), plan.Deposit.ValueFloat64())
+	created, err := r.client.CreateDeployment(ctx, plan.SDL.ValueString(), plan.Deposit.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError("Deployment not created", err.Error())
 		return
@@ -422,7 +422,7 @@ func (r *deploymentResource) ImportState(ctx context.Context, req resource.Impor
 		resp.Diagnostics.AddError("Deployment escrow could not be read", fmt.Sprintf("Deployment %s: %s", dseq, err))
 		return
 	}
-	m.Deposit = types.Float64Value(deposit)
+	m.Deposit = types.StringValue(deposit)
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &m)...)
 }

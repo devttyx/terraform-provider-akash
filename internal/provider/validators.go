@@ -4,11 +4,40 @@ import (
 	"context"
 	"net"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"gopkg.in/yaml.v3"
 )
+
+var _ validator.String = depositValidator{}
+
+type depositValidator struct{}
+
+func (depositValidator) Description(context.Context) string {
+	return "must be a positive decimal number, e.g. \"5\" or \"0.5\""
+}
+
+func (v depositValidator) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+// depositRe admits exactly the plain decimals that are valid JSON numbers, so
+// the create request can never fail to marshal.
+var depositRe = regexp.MustCompile(`^[0-9]+(\.[0-9]+)?$`)
+
+func (depositValidator) ValidateString(_ context.Context, req validator.StringRequest, resp *validator.StringResponse) {
+	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+
+	s := req.ConfigValue.ValueString()
+	if !depositRe.MatchString(s) || !strings.ContainsAny(s, "123456789") {
+		resp.Diagnostics.AddAttributeError(req.Path, "Invalid deposit",
+			"deposit must be a positive decimal number such as \"5\" or \"0.5\", got "+req.ConfigValue.String())
+	}
+}
 
 var _ validator.String = sdlValidator{}
 

@@ -133,7 +133,7 @@ func timeoutsOf(t *testing.T, name, d string) timeouts.Value {
 func plannedModel() deploymentModel {
 	return deploymentModel{
 		SDL:             types.StringValue(testSDL),
-		Deposit:         types.Float64Value(5),
+		Deposit:         types.StringValue("5"),
 		ProviderAddress: types.StringNull(),
 		MaxBidPrice:     types.StringNull(),
 		WaitForReady:    types.BoolValue(true),

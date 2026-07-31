@@ -101,7 +101,7 @@ provider "akash" {}
 
 resource "akash_deployment" "test" {
   sdl     = ` + strconv.Quote(sdl) + `
-  deposit = 5
+  deposit = "5"
 }
 `
 }
