@@ -73,7 +73,7 @@ func (c *Client) send(ctx context.Context, method, path string, body, out any) e
 		}
 
 		lastErr = c.attempt(req, out)
-		if !retryable(lastErr) {
+		if !retryable(method, lastErr) {
 			return lastErr
 		}
 	}
@@ -96,13 +96,20 @@ func (c *Client) attempt(req *http.Request, out any) error {
 	return json.NewDecoder(resp.Body).Decode(out)
 }
 
-func retryable(err error) bool {
+// POSTs here (create deployment/lease) are not idempotent and spend escrow: a
+// 5xx or timeout may arrive after the server already processed the request, so
+// a retry could create a second billed resource. For POST only 429 — an
+// explicit rejection before processing — is safe to retry.
+func retryable(method string, err error) bool {
 	var apiErr *APIError
 	if errors.As(err, &apiErr) {
-		return apiErr.StatusCode == http.StatusTooManyRequests || apiErr.StatusCode >= 500
+		if apiErr.StatusCode == http.StatusTooManyRequests {
+			return true
+		}
+		return method != http.MethodPost && apiErr.StatusCode >= 500
 	}
 	var netErr net.Error
-	return errors.As(err, &netErr) && netErr.Timeout()
+	return method != http.MethodPost && errors.As(err, &netErr) && netErr.Timeout()
 }
 
 const redacted = "[REDACTED]"

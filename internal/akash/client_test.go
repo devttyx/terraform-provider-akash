@@ -130,6 +130,7 @@ func TestErrorResponseIsTyped(t *testing.T) {
 func TestRetryClassification(t *testing.T) {
 	tests := []struct {
 		name        string
+		method      string
 		status      int
 		wantCalls   int
 		wantSuccess bool
@@ -144,6 +145,9 @@ func TestRetryClassification(t *testing.T) {
 		{name: "404 is not retried", status: http.StatusNotFound, wantCalls: 1},
 		{name: "422 is not retried", status: http.StatusUnprocessableEntity, wantCalls: 1},
 		{name: "200 is not retried", status: http.StatusOK, wantCalls: 1, wantSuccess: true},
+		{name: "POST 429 is retried", method: http.MethodPost, status: http.StatusTooManyRequests, wantCalls: maxAttempts},
+		{name: "POST 500 is not retried", method: http.MethodPost, status: http.StatusInternalServerError, wantCalls: 1},
+		{name: "POST 503 is not retried", method: http.MethodPost, status: http.StatusServiceUnavailable, wantCalls: 1},
 	}
 
 	for _, tc := range tests {
@@ -156,9 +160,13 @@ func TestRetryClassification(t *testing.T) {
 			}))
 			defer srv.Close()
 
+			method := tc.method
+			if method == "" {
+				method = http.MethodGet
+			}
 			c := New(srv.URL, "k", "ua", time.Second)
 			c.backoff = time.Millisecond
-			err := c.do(context.Background(), http.MethodGet, "/v1/deployments", nil, nil)
+			err := c.do(context.Background(), method, "/v1/deployments", nil, nil)
 
 			if gotSuccess := err == nil; gotSuccess != tc.wantSuccess {
 				t.Errorf("err = %v, want success=%v", err, tc.wantSuccess)
@@ -175,7 +183,7 @@ func TestRetriesRecoverAfterTransientFailure(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls++
 		if calls < 3 {
-			w.WriteHeader(http.StatusServiceUnavailable)
+			w.WriteHeader(http.StatusTooManyRequests)
 			return
 		}
 		w.Write([]byte(`{"data":{"dseq":"7"}}`))
@@ -237,6 +245,26 @@ func TestNetworkTimeoutIsRetried(t *testing.T) {
 	}
 	if got := calls.Load(); got != maxAttempts {
 		t.Errorf("server calls = %d, want %d", got, maxAttempts)
+	}
+}
+
+func TestPostTimeoutIsNotRetried(t *testing.T) {
+	var calls atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		time.Sleep(50 * time.Millisecond)
+	}))
+	defer srv.Close()
+
+	c := New(srv.URL, "k", "ua", 5*time.Millisecond)
+	c.backoff = time.Millisecond
+
+	err := c.do(context.Background(), http.MethodPost, "/v1/deployments", map[string]any{"a": 1}, nil)
+	if err == nil {
+		t.Fatal("do returned nil, want a timeout error")
+	}
+	if got := calls.Load(); got != 1 {
+		t.Errorf("server calls = %d, want 1 (a timed-out POST may already have been processed)", got)
 	}
 }
 
